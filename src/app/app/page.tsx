@@ -13,6 +13,7 @@ import TeamsModule from '@/components/dashboard/TeamsModule';
 import IncidentsModule from '@/components/dashboard/IncidentsModule';
 import CommunicationsModule from '@/components/dashboard/CommunicationsModule';
 import IEBCComplianceModule from '@/components/dashboard/IEBCComplianceModule';
+import ElectionWarRoomModule from '@/components/dashboard/ElectionWarRoomModule';
 import Link from 'next/link';
 import { 
   Bell, 
@@ -115,7 +116,7 @@ function DashboardShell() {
           ) : (
             <>
               {activeTab === 'dashboard' && <ExecutiveDashboard onNavigate={setActiveTab} />}
-              {activeTab === 'command_centre' && <ExecutiveDashboard onNavigate={setActiveTab} />}
+              {activeTab === 'command_centre' && <ElectionWarRoomModule />}
               {activeTab === 'field_ops' && <FieldOperationsModule />}
               {activeTab === 'finance' && <FinanceModule />}
               {activeTab === 'approvals' && <ApprovalsModule />}
