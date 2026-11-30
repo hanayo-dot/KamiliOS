@@ -96,13 +96,14 @@ function DashboardShell() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              className="text-xs text-slate-400 hover:text-white hidden sm:flex items-center gap-1 transition-colors"
+              title="Return to Public Landing Page"
+              className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-slate-800 hover:bg-slate-900 transition-colors"
             >
-              <span>Landing Page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span className="hidden md:inline">Landing Page</span>
             </Link>
 
             <div className="h-4 w-px bg-slate-800 hidden sm:block" />

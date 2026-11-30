@@ -29,7 +29,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans">
       {/* Header Navigation */}
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Brand Identity (Single-Line Resilient on All Screen Widths) */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
@@ -39,34 +39,65 @@ export default function LandingPage() {
               <span className="text-xl sm:text-2xl font-bold tracking-tight text-white whitespace-nowrap">
                 Kamili<span className="text-emerald-400">OS</span>
               </span>
-              <span className="hidden md:inline-block text-[11px] text-slate-400 font-medium border-l border-slate-800 pl-2 whitespace-nowrap">
+              <span className="hidden xl:inline-block text-[11px] text-slate-400 font-medium border-l border-slate-800 pl-2 whitespace-nowrap">
                 Political Campaign Operating System
               </span>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="#features" className="hover:text-emerald-400 transition-colors">Capabilities</a>
-            <a href="#security" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-emerald-400" />
-              Air-Gap Security
+          {/* Adaptive Navigation: Full Text on Large Screens, Icons on Minimized / Split Screens, Hidden on Small Mobile */}
+          <nav className="hidden sm:flex items-center gap-1.5 md:gap-2 lg:gap-8 text-sm font-medium text-slate-300">
+            <a 
+              href="#features" 
+              title="Capabilities & Features"
+              className="flex items-center gap-1.5 p-2 lg:p-0 rounded-lg hover:text-emerald-400 hover:bg-slate-900/60 lg:hover:bg-transparent transition-colors"
+            >
+              <Zap className="w-4 h-4 text-emerald-400" />
+              <span className="hidden lg:inline">Capabilities</span>
             </a>
-            <a href="#pricing" className="hover:text-emerald-400 transition-colors">Pricing & Tiers</a>
-            <a href="#compliance" className="hover:text-emerald-400 transition-colors">Data Privacy</a>
+            <a 
+              href="#security" 
+              title="Air-Gap Security Architecture"
+              className="flex items-center gap-1.5 p-2 lg:p-0 rounded-lg hover:text-emerald-400 hover:bg-slate-900/60 lg:hover:bg-transparent transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden lg:inline">Air-Gap Security</span>
+            </a>
+            <a 
+              href="#pricing" 
+              title="Pricing & Campaign Tiers"
+              className="flex items-center gap-1.5 p-2 lg:p-0 rounded-lg hover:text-emerald-400 hover:bg-slate-900/60 lg:hover:bg-transparent transition-colors"
+            >
+              <DollarSign className="w-4 h-4 text-emerald-400" />
+              <span className="hidden lg:inline">Pricing & Tiers</span>
+            </a>
+            <a 
+              href="#compliance" 
+              title="ODPC Data Privacy Compliance"
+              className="flex items-center gap-1.5 p-2 lg:p-0 rounded-lg hover:text-emerald-400 hover:bg-slate-900/60 lg:hover:bg-transparent transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span className="hidden lg:inline">Data Privacy</span>
+            </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          {/* Action Buttons: Transforms to Clean Icons on Minimized Windows */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/app"
-              className="hidden sm:inline-flex items-center justify-center text-xs font-semibold text-slate-300 hover:text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg border border-slate-800 hover:border-slate-700 transition-all whitespace-nowrap"
+              title="Sign In to Command Portal"
+              className="hidden xs:inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all whitespace-nowrap"
             >
-              Sign In
+              <KeyRound className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden md:inline">Sign In</span>
             </Link>
             <Link
               href="/app"
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg transition-all shadow-md shadow-emerald-500/20 font-bold whitespace-nowrap"
+              title="Launch Live Command Demo"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg transition-all shadow-md shadow-emerald-500/20 whitespace-nowrap"
             >
-              <span>Launch Live Demo</span>
+              <span className="hidden sm:inline">Launch Live Demo</span>
+              <span className="sm:hidden">Live Demo</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
