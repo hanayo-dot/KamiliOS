@@ -23,15 +23,18 @@ import {
   Lock, 
   Building,
   UserCheck,
-  ChevronDown
+  ChevronDown,
+  X
 } from 'lucide-react';
 
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  isMobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }
 
-export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
+export default function Sidebar({ activeTab, setActiveTab, isMobileOpen = false, onCloseMobile }: SidebarProps) {
   const { currentTenant, allTenants, switchTenant, currentUser, switchUserRole, users } = useTenant();
 
   const allNavigationItems = [
@@ -67,12 +70,12 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
     }
   };
 
-  return (
-    <aside className="w-72 bg-slate-950 border-r border-slate-800 flex flex-col justify-between shrink-0 h-screen sticky top-0 overflow-y-auto font-sans">
+  const renderContent = (isMobile: boolean = false) => (
+    <div className="flex flex-col justify-between h-full">
       <div>
         {/* Brand / Logo */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5" onClick={() => isMobile && onCloseMobile?.()}>
             <div className="h-8 w-8 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-slate-950 text-sm shadow-md shadow-emerald-500/20">
               K
             </div>
@@ -81,13 +84,24 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
               <span className="block text-[10px] text-slate-400">Command Suite</span>
             </div>
           </Link>
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-[10px] text-emerald-400 font-mono">
-            <Lock className="w-2.5 h-2.5" />
-            RLS-ON
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-[10px] text-emerald-400 font-mono">
+              <Lock className="w-2.5 h-2.5" />
+              RLS-ON
+            </div>
+            {isMobile && (
+              <button 
+                onClick={onCloseMobile} 
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                aria-label="Close Mobile Menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Multi-Tenant Switcher (Guaranteed Data Isolation Demonstration) */}
+        {/* Multi-Tenant Switcher */}
         <div className="p-4 border-b border-slate-800/80 bg-slate-900/40">
           <div className="flex items-center justify-between text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
             <span className="flex items-center gap-1.5">
@@ -155,7 +169,10 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (isMobile) onCloseMobile?.();
+                }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all ${
                   isActive
                     ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10'
@@ -195,6 +212,25 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
           <span className="text-emerald-400 font-mono">v1.2.0</span>
         </div>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Persistent Sidebar */}
+      <aside className="hidden md:flex w-72 bg-slate-950 border-r border-slate-800 flex-col justify-between shrink-0 h-screen sticky top-0 overflow-y-auto font-sans">
+        {renderContent(false)}
+      </aside>
+
+      {/* Mobile Slide-Over Overlay */}
+      {isMobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden bg-black/80 backdrop-blur-sm flex">
+          <aside className="w-80 max-w-[85vw] bg-slate-950 border-r border-slate-800 flex flex-col justify-between h-full overflow-y-auto font-sans animate-in slide-in-from-left duration-200">
+            {renderContent(true)}
+          </aside>
+          <div className="flex-1" onClick={onCloseMobile} />
+        </div>
+      )}
+    </>
   );
 }

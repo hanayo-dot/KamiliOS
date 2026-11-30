@@ -293,8 +293,11 @@ export default function FinanceModule() {
 
       {/* M-Pesa Daraja B2C Disbursement Modal */}
       {b2cTargetExpense && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-950 border border-emerald-500/40 rounded-2xl p-6 max-w-md w-full space-y-5 shadow-2xl animate-in zoom-in-95">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-emerald-500/40 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1" />
+
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -307,7 +310,7 @@ export default function FinanceModule() {
               </div>
               <button 
                 onClick={() => setB2cTargetExpense(null)} 
-                className="text-slate-400 hover:text-white text-xs font-bold"
+                className="text-slate-400 hover:text-white text-xs font-bold p-1 rounded-lg"
               >
                 Close
               </button>
@@ -417,11 +420,14 @@ export default function FinanceModule() {
 
       {/* Modal: New Expense Requisition */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-slate-800 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1" />
+
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h3 className="text-base font-bold text-white">Submit Expense Requisition</h3>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white text-xs">
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white text-xs p-1 rounded-lg">
                 Cancel
               </button>
             </div>

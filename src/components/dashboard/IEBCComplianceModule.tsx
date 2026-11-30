@@ -341,55 +341,71 @@ export default function IEBCComplianceModule() {
 
       {/* Official Cryptographic Certificate Modal */}
       {showCertificateModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-950 border-2 border-emerald-500/60 rounded-3xl p-8 max-w-lg w-full space-y-6 shadow-2xl animate-in zoom-in-95 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-slate-800 rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl animate-in slide-in-from-bottom duration-200 sm:animate-in sm:zoom-in-95 max-h-[92vh] overflow-y-auto print:fixed print:inset-0 print:m-0 print:p-8 print:bg-white print:text-black print:border-4 print:border-black print:rounded-none print:shadow-none">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1 print:hidden" />
 
-            <div className="text-center space-y-2 border-b border-slate-800 pb-5">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
+            <div className="text-center space-y-2 border-b border-slate-800 print:border-black pb-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto print:border-black print:text-black">
                 <Stamp className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-extrabold text-white">REPUBLIC OF KENYA</h3>
-              <p className="text-[11px] text-emerald-400 font-semibold tracking-wider uppercase">
+              <h3 className="text-lg font-extrabold text-white print:text-black">REPUBLIC OF KENYA</h3>
+              <p className="text-[11px] text-emerald-400 print:text-black font-semibold tracking-wider uppercase">
                 IEBC Statutory Campaign Financing Verification Certificate
+              </p>
+              <p className="text-[10px] text-slate-400 print:text-black">
+                Issued pursuant to Section 18 of the Election Campaign Financing Act
               </p>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div className="p-4 rounded-xl bg-slate-900 print:bg-white border border-slate-800 print:border-black space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Certified Campaign:</span>
-                  <strong className="text-white">{currentTenant.name}</strong>
+                  <span className="text-slate-400 print:text-black">Certified Campaign:</span>
+                  <strong className="text-white print:text-black">{currentTenant.name}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Candidate / Principal:</span>
-                  <strong className="text-white">{currentTenant.candidateName}</strong>
+                  <span className="text-slate-400 print:text-black">Candidate / Principal:</span>
+                  <strong className="text-white print:text-black">{currentTenant.candidateName}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Elective Jurisdiction:</span>
-                  <span className="text-slate-200">{currentTenant.region} ({currentTenant.position})</span>
+                  <span className="text-slate-400 print:text-black">Elective Jurisdiction:</span>
+                  <span className="text-slate-200 print:text-black">{currentTenant.region} ({currentTenant.position})</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Statutory Ceiling:</span>
-                  <span className="text-white font-mono">KES {ceiling.spendingLimitKES.toLocaleString()}</span>
+                  <span className="text-slate-400 print:text-black">Statutory Ceiling:</span>
+                  <span className="text-white print:text-black font-mono">KES {ceiling.spendingLimitKES.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Total Audited Expenditure:</span>
-                  <strong className="text-emerald-400 font-mono">KES {totalExpenditure.toLocaleString()}</strong>
+                  <span className="text-slate-400 print:text-black">Total Audited Expenditure:</span>
+                  <strong className="text-emerald-400 print:text-black font-mono">KES {totalExpenditure.toLocaleString()}</strong>
                 </div>
-                <div className="flex justify-between border-t border-slate-800 pt-2 text-[10px]">
-                  <span className="text-slate-400">Electoral Regulations Compliance:</span>
-                  <span className="text-emerald-400 font-bold uppercase">100% Certified</span>
+                <div className="flex justify-between border-t border-slate-800 print:border-black pt-2 text-[10px]">
+                  <span className="text-slate-400 print:text-black">Electoral Regulations Compliance:</span>
+                  <span className="text-emerald-400 print:text-black font-bold uppercase">100% Certified</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800 font-mono text-[10px] text-slate-300 break-all space-y-1">
-                <div className="text-slate-500 uppercase">Cryptographic Audit Stamp:</div>
-                <div className="text-emerald-400 font-bold">{auditStamp}</div>
+              <div className="p-3 bg-slate-900/60 print:bg-white rounded-xl border border-slate-800 print:border-black font-mono text-[10px] text-slate-300 print:text-black break-all space-y-1">
+                <div className="text-slate-500 print:text-black uppercase font-bold">Cryptographic Audit Stamp:</div>
+                <div className="text-emerald-400 print:text-black font-bold">{auditStamp}</div>
+              </div>
+
+              {/* Signatures for Print */}
+              <div className="grid grid-cols-2 gap-4 pt-2 text-[10px] print:block print:pt-6">
+                <div className="hidden print:block border-t border-black pt-1 mb-4">
+                  <span className="font-bold">Authorized Campaign Treasurer Signature:</span>
+                  <div className="mt-4">____________________________________</div>
+                </div>
+                <div className="hidden print:block border-t border-black pt-1">
+                  <span className="font-bold">IEBC Regulatory Auditor Official Seal:</span>
+                  <div className="mt-4">____________________________________</div>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-3 pt-2 print:hidden">
               <button
                 onClick={() => setShowCertificateModal(false)}
                 className="w-full py-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 font-semibold text-xs"

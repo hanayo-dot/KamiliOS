@@ -335,10 +335,13 @@ export default function FieldOperationsModule() {
         ))}
       </div>
 
-      {/* Create Report Modal */}
+      {/* Create Report Modal / Mobile Bottom Sheet */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl my-8">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-slate-800 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 max-w-lg w-full space-y-4 shadow-2xl my-0 sm:my-8 max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1" />
+            
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-white">Log Field Operation</h3>
@@ -350,7 +353,7 @@ export default function FieldOperationsModule() {
               </div>
               <button 
                 onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-white text-xs font-bold"
+                className="text-slate-400 hover:text-white text-xs font-bold p-1 rounded-lg"
               >
                 Cancel
               </button>

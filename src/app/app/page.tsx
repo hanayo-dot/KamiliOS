@@ -14,6 +14,7 @@ import IncidentsModule from '@/components/dashboard/IncidentsModule';
 import CommunicationsModule from '@/components/dashboard/CommunicationsModule';
 import IEBCComplianceModule from '@/components/dashboard/IEBCComplianceModule';
 import ElectionWarRoomModule from '@/components/dashboard/ElectionWarRoomModule';
+import DemoPersonaSwitcher from '@/components/common/DemoPersonaSwitcher';
 import Link from 'next/link';
 import { 
   Bell, 
@@ -25,11 +26,17 @@ import {
   ShieldAlert,
   UserCheck,
   Wifi,
-  WifiOff
+  WifiOff,
+  Menu,
+  LayoutDashboard,
+  MapPin,
+  CheckCircle,
+  MoreHorizontal
 } from 'lucide-react';
 
 function DashboardShell() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { currentTenant, currentUser } = useTenant();
   const { isOnline, queuedCount } = useOfflineSync();
 
@@ -46,16 +53,30 @@ function DashboardShell() {
   return (
     <div className="flex min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950">
       {/* Sidebar */}
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar 
+        activeTab={activeTab} 
+        setActiveTab={setActiveTab} 
+        isMobileOpen={isMobileMenuOpen}
+        onCloseMobile={() => setIsMobileMenuOpen(false)}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto h-screen">
         {/* Top Operational Bar */}
-        <header className="h-16 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 px-6 sm:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded-md flex items-center gap-1.5">
-              <Lock className="w-3 h-3 text-emerald-400" />
-              Tenant Context: <strong className="text-white">{currentTenant.name}</strong>
+        <header className="h-16 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Mobile Menu Trigger */}
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="md:hidden p-2 -ml-1 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 border border-slate-800 transition"
+              aria-label="Open Navigation Menu"
+            >
+              <Menu className="w-5 h-5 text-emerald-400" />
+            </button>
+
+            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded-md flex items-center gap-1.5 truncate max-w-[180px] sm:max-w-none">
+              <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+              <span className="truncate">Context: <strong className="text-white">{currentTenant.name}</strong></span>
             </span>
             <div className="hidden lg:flex items-center gap-1.5">
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${roleInfo.badgeColor}`}>
@@ -67,16 +88,16 @@ function DashboardShell() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link
               href="/"
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
+              className="text-xs text-slate-400 hover:text-white hidden sm:flex items-center gap-1 transition-colors"
             >
               <span>Landing Page</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
 
-            <div className="h-4 w-px bg-slate-800" />
+            <div className="h-4 w-px bg-slate-800 hidden sm:block" />
 
             <div className="flex items-center gap-2">
               {isOnline ? (
@@ -85,12 +106,13 @@ function DashboardShell() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                   </span>
-                  <span className="text-emerald-400">Cloud Online</span>
+                  <span className="text-emerald-400 hidden sm:inline">Cloud Online</span>
+                  <span className="text-emerald-400 sm:hidden">Online</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-950/60 border border-amber-500/30 text-amber-400 text-xs font-semibold">
                   <WifiOff className="w-3.5 h-3.5 animate-pulse" />
-                  <span>Rural Mode ({queuedCount} Queued)</span>
+                  <span>Rural ({queuedCount})</span>
                 </div>
               )}
             </div>
@@ -98,7 +120,7 @@ function DashboardShell() {
         </header>
 
         {/* Dynamic Module Rendering */}
-        <main className="p-6 sm:p-8 max-w-7xl w-full mx-auto space-y-6 pb-20">
+        <main className="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 pb-32 sm:pb-24">
           {!isTabAllowed(currentUser?.role, activeTab) ? (
             <div className="p-12 text-center rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
               <ShieldAlert className="w-12 h-12 text-amber-400 mx-auto" />
@@ -150,6 +172,60 @@ function DashboardShell() {
           )}
         </main>
       </div>
+
+      {/* Mobile Sticky Bottom Navigation Dock (Thumb-Zone Optimized) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800 flex items-center justify-around px-2 py-2 safe-bottom shadow-2xl print:hidden">
+        <button
+          onClick={() => setActiveTab('dashboard')}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
+            activeTab === 'dashboard' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <LayoutDashboard className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px]">Home</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('command_centre')}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
+            activeTab === 'command_centre' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <ShieldAlert className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px]">War Room</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('field_ops')}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
+            activeTab === 'field_ops' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <MapPin className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px]">Field Ops</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('approvals')}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
+            activeTab === 'approvals' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <CheckCircle className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px]">Approvals</span>
+        </button>
+
+        <button
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-400 hover:text-slate-200 transition min-w-[56px] min-h-[48px]"
+        >
+          <MoreHorizontal className="w-5 h-5 mb-0.5" />
+          <span className="text-[10px]">More</span>
+        </button>
+      </nav>
+
+      {/* Floating Demo Persona & State Switcher */}
+      <DemoPersonaSwitcher onRoleSwitch={(newTab) => setActiveTab(newTab)} />
     </div>
   );
 }

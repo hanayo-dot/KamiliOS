@@ -39,11 +39,14 @@ interface TenantContextType {
   updateExpenseStatus: (expenseId: string, status: CampaignExpense['status'], receiptRef?: string) => void;
   handleApproval: (approvalId: string, action: 'approved' | 'rejected') => void;
   resolveIncident: (incidentId: string) => void;
+  resetToDefaultData: () => void;
+  isHydrated: boolean;
 }
 
 const TenantContext = createContext<TenantContextType | undefined>(undefined);
 
 export function TenantProvider({ children }: { children: React.ReactNode }) {
+  const [isHydrated, setIsHydrated] = useState(false);
   const [currentTenantId, setCurrentTenantId] = useState<string>('tenant-nairobi-gov');
   const [tenantsState] = useState<CampaignTenant[]>(DEMO_TENANTS);
   
@@ -57,13 +60,55 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
   const tenantUsers = DEMO_USERS[currentTenant.id] || [];
   const [currentUserId, setCurrentUserId] = useState<string>(tenantUsers[0]?.id || 'usr-1');
 
-  // Update default user whenever tenant changes
+  // Load persisted demo modifications from localStorage once mounted
+  useEffect(() => {
+    try {
+      const savedTenantId = localStorage.getItem('kamili_tenant_id');
+      const savedUserId = localStorage.getItem('kamili_user_id');
+      const savedReports = localStorage.getItem('kamili_reports');
+      const savedExpenses = localStorage.getItem('kamili_expenses');
+      const savedIncidents = localStorage.getItem('kamili_incidents');
+      const savedApprovals = localStorage.getItem('kamili_approvals');
+
+      if (savedTenantId && DEMO_TENANTS.some(t => t.id === savedTenantId)) {
+        setCurrentTenantId(savedTenantId);
+      }
+      if (savedUserId) {
+        setCurrentUserId(savedUserId);
+      }
+      if (savedReports) setTenantReports(JSON.parse(savedReports));
+      if (savedExpenses) setTenantExpenses(JSON.parse(savedExpenses));
+      if (savedIncidents) setTenantIncidents(JSON.parse(savedIncidents));
+      if (savedApprovals) setTenantApprovals(JSON.parse(savedApprovals));
+    } catch {
+      // Fallback silently if localStorage fails
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  // Persist mutations to localStorage
+  useEffect(() => {
+    if (!isHydrated) return;
+    try {
+      localStorage.setItem('kamili_tenant_id', currentTenantId);
+      localStorage.setItem('kamili_user_id', currentUserId);
+      localStorage.setItem('kamili_reports', JSON.stringify(tenantReports));
+      localStorage.setItem('kamili_expenses', JSON.stringify(tenantExpenses));
+      localStorage.setItem('kamili_incidents', JSON.stringify(tenantIncidents));
+      localStorage.setItem('kamili_approvals', JSON.stringify(tenantApprovals));
+    } catch {
+      // Storage quota or privacy mode
+    }
+  }, [currentTenantId, currentUserId, tenantReports, tenantExpenses, tenantIncidents, tenantApprovals, isHydrated]);
+
+  // Update default user whenever tenant changes if not already set
   useEffect(() => {
     const usersForTenant = DEMO_USERS[currentTenantId] || [];
-    if (usersForTenant.length > 0) {
+    if (usersForTenant.length > 0 && !usersForTenant.some(u => u.id === currentUserId)) {
       setCurrentUserId(usersForTenant[0].id);
     }
-  }, [currentTenantId]);
+  }, [currentTenantId, currentUserId]);
 
   const currentUser = tenantUsers.find(u => u.id === currentUserId) || tenantUsers[0];
 
@@ -73,6 +118,26 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
 
   const switchUserRole = (userId: string) => {
     setCurrentUserId(userId);
+  };
+
+  const resetToDefaultData = () => {
+    setTenantReports(DEMO_REPORTS);
+    setTenantExpenses(DEMO_EXPENSES);
+    setTenantIncidents(DEMO_INCIDENTS);
+    setTenantApprovals(DEMO_APPROVALS);
+    setCurrentTenantId('tenant-nairobi-gov');
+    setCurrentUserId(DEMO_USERS['tenant-nairobi-gov'][0].id);
+    try {
+      localStorage.removeItem('kamili_tenant_id');
+      localStorage.removeItem('kamili_user_id');
+      localStorage.removeItem('kamili_reports');
+      localStorage.removeItem('kamili_expenses');
+      localStorage.removeItem('kamili_incidents');
+      localStorage.removeItem('kamili_approvals');
+      localStorage.removeItem('kamili_pvt_stations');
+    } catch {
+      // ignore
+    }
   };
 
   // Strictly isolated handlers
@@ -148,6 +213,8 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         updateExpenseStatus,
         handleApproval,
         resolveIncident,
+        resetToDefaultData,
+        isHydrated,
       }}
     >
       {children}

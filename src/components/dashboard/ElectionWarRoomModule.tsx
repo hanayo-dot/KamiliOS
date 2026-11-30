@@ -44,6 +44,101 @@ export default function ElectionWarRoomModule() {
   const [showTransmitModal, setShowTransmitModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterConstituency, setFilterConstituency] = useState('all');
+  const [isSimulatingLive, setIsSimulatingLive] = useState(false);
+  const [liveTickerAlert, setLiveTickerAlert] = useState<string | null>(null);
+
+  // Load from localStorage on mount
+  React.useEffect(() => {
+    try {
+      const saved = localStorage.getItem('kamili_pvt_stations');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setStations(parsed);
+        }
+      }
+    } catch {
+      // fallback
+    }
+  }, []);
+
+  // Save to localStorage on station mutation
+  const updateStations = (newStations: PollingStationResult[]) => {
+    setStations(newStations);
+    try {
+      localStorage.setItem('kamili_pvt_stations', JSON.stringify(newStations));
+    } catch {
+      // quota
+    }
+  };
+
+  // Live Telemetry Stream Simulation interval
+  React.useEffect(() => {
+    if (!isSimulatingLive) return;
+
+    const streamNames = [
+      { name: 'Olympic Primary School', const: 'Kibra Constituency', ward: 'Makina Ward', reg: 680, lead: 340, second: 160 },
+      { name: 'Jamhuri High School', const: 'Starehe Constituency', ward: 'Pangani Ward', reg: 620, lead: 295, second: 145 },
+      { name: 'Our Lady of Mercy Secondary', const: 'Westlands Constituency', ward: 'Parklands/Highridge Ward', reg: 590, lead: 310, second: 130 },
+      { name: 'Upper Hill School', const: 'Lang\'ata Constituency', ward: 'Mugumo-ini Ward', reg: 710, lead: 355, second: 180 },
+      { name: 'Nairobi South Primary', const: 'Starehe Constituency', ward: 'South B Ward', reg: 640, lead: 318, second: 155 }
+    ];
+
+    const interval = setInterval(() => {
+      const randomStream = streamNames[Math.floor(Math.random() * streamNames.length)];
+      const streamNum = Math.floor(2 + Math.random() * 4);
+      const totalCast = randomStream.lead + randomStream.second + 6;
+      const turnoutPct = ((totalCast / randomStream.reg) * 100).toFixed(1);
+
+      const incomingStation: PollingStationResult = {
+        id: `ps-live-${Date.now()}`,
+        stationName: `${randomStream.name} (Stream 0${streamNum})`,
+        code: `047-0${Math.floor(1 + Math.random() * 8)}-${Math.floor(100 + Math.random() * 899)}`,
+        constituency: randomStream.const,
+        ward: randomStream.ward,
+        streamNumber: streamNum,
+        registeredVoters: randomStream.reg,
+        votesCast: totalCast,
+        validVotes: totalCast - 4,
+        rejectedVotes: 4,
+        candidateVotes: {
+          [currentTenant.candidateName]: randomStream.lead,
+          'Polycarp Igathe': randomStream.second,
+          'Other Aspirants': 2,
+        },
+        agentName: 'Field Operative (Kabambe / USSD)',
+        agentPhone: '+254 7' + Math.floor(10000000 + Math.random() * 89999999),
+        checkInStatus: 'checked_in',
+        reportedAt: new Date().toLocaleTimeString('en-KE'),
+        form34A: {
+          uploaded: true,
+          photoUrl: 'https://images.unsplash.com/photo-1568667256549-094345857637?w=800',
+          qrHash: `IEBC-34A-NBO-${Date.now().toString().slice(-6)}`,
+          presidingOfficerSigned: true,
+          agentSigned: true,
+          discrepancyFlagged: false,
+          ocrExtractedVotes: {
+            [currentTenant.candidateName]: randomStream.lead,
+            'Polycarp Igathe': randomStream.second,
+            'Other Aspirants': 2,
+          },
+        },
+      };
+
+      setStations(prev => {
+        const next = [incomingStation, ...prev];
+        try {
+          localStorage.setItem('kamili_pvt_stations', JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+
+      setLiveTickerAlert(`📡 INCOMING PVT STREAM: ${incomingStation.stationName} transmitted & verified. Turnout: ${turnoutPct}%`);
+      setTimeout(() => setLiveTickerAlert(null), 4500);
+    }, 12000);
+
+    return () => clearInterval(interval);
+  }, [isSimulatingLive, currentTenant.candidateName]);
 
   // Transmit Form State
   const [tStationName, setTStationName] = useState('');
@@ -114,7 +209,7 @@ export default function ElectionWarRoomModule() {
       },
     };
 
-    setStations(prev => [newResult, ...prev]);
+    updateStations([newResult, ...stations]);
     setShowTransmitModal(false);
     setTransmitNotice(`Polling station results for ${tStationName} transmitted & computed into central PVT tally!`);
     setTimeout(() => setTransmitNotice(null), 5000);
@@ -140,13 +235,27 @@ export default function ElectionWarRoomModule() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Live Telemetry Stream Ticker Toggle */}
+          <button
+            onClick={() => setIsSimulatingLive(!isSimulatingLive)}
+            className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
+              isSimulatingLive
+                ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300 shadow-md shadow-emerald-950/40'
+                : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+            }`}
+          >
+            <Radio className={`w-3.5 h-3.5 ${isSimulatingLive ? 'text-emerald-400 animate-pulse' : 'text-slate-500'}`} />
+            <span>{isSimulatingLive ? 'Live Ticker: ACTIVE' : 'Simulate Live Ticker'}</span>
+          </button>
+
           <button
             onClick={() => alert('Consolidated Form 34B Constituency Return exported as PDF')}
             className="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs flex items-center gap-1.5"
           >
             <Download className="w-4 h-4 text-emerald-400" />
-            <span>Export Form 34B</span>
+            <span className="hidden sm:inline">Export Form 34B</span>
+            <span className="sm:hidden">Form 34B</span>
           </button>
 
           <button
@@ -154,10 +263,21 @@ export default function ElectionWarRoomModule() {
             className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-emerald-500/20"
           >
             <Plus className="w-4 h-4" />
-            <span>Transmit Station Results</span>
+            <span>Transmit Results</span>
           </button>
         </div>
       </div>
+
+      {/* Live Stream Telemetry Alert Banner */}
+      {liveTickerAlert && (
+        <div className="p-3.5 rounded-xl bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 text-xs font-semibold flex items-center gap-2.5 animate-pulse shadow-xl shadow-emerald-950/50">
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span>{liveTickerAlert}</span>
+        </div>
+      )}
 
       {transmitNotice && (
         <div className="p-4 rounded-xl bg-emerald-950/70 border border-emerald-500 text-emerald-200 text-xs flex items-center justify-between animate-in fade-in">
@@ -368,23 +488,26 @@ export default function ElectionWarRoomModule() {
 
       {/* Modal 1: Form 34A Inspector */}
       {selectedStation && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-950 border-2 border-emerald-500/50 rounded-3xl p-6 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl animate-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl animate-in slide-in-from-bottom duration-200 sm:animate-in sm:zoom-in-95 max-h-[92vh] overflow-y-auto print:fixed print:inset-0 print:m-0 print:p-6 print:bg-white print:text-black print:max-h-none print:border-none print:shadow-none">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1 print:hidden" />
+
+            <div className="flex items-center justify-between border-b border-slate-800 print:border-black pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold print:border-black print:text-black">
                   34A
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{selectedStation.stationName} (Stream {selectedStation.streamNumber})</h3>
-                  <div className="text-[11px] font-mono text-slate-400">
+                  <h3 className="text-base font-bold text-white print:text-black">{selectedStation.stationName} (Stream {selectedStation.streamNumber})</h3>
+                  <div className="text-[11px] font-mono text-slate-400 print:text-black">
                     Station Code: {selectedStation.code} • Ward: {selectedStation.ward}
                   </div>
                 </div>
               </div>
               <button 
                 onClick={() => setSelectedStation(null)}
-                className="text-slate-400 hover:text-white font-bold text-xs"
+                className="text-slate-400 hover:text-white font-bold text-xs p-1 rounded-lg print:hidden"
               >
                 Close
               </button>
@@ -475,13 +598,16 @@ export default function ElectionWarRoomModule() {
 
       {/* Modal 2: Transmit Live Results */}
       {showTransmitModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-950 border-2 border-emerald-500/40 rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div className="bg-slate-950 border border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+            {/* Mobile Drag Pill */}
+            <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto sm:hidden mb-1" />
+
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-base font-bold text-white">Transmit Polling Stream Return</h3>
               <button 
                 onClick={() => setShowTransmitModal(false)}
-                className="text-slate-400 hover:text-white font-bold text-xs"
+                className="text-slate-400 hover:text-white font-bold text-xs p-1 rounded-lg"
               >
                 Cancel
               </button>
