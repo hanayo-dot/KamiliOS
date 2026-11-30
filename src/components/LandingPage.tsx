@@ -28,20 +28,20 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans">
       {/* Header Navigation */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <ShieldCheck className="h-6 w-6 text-slate-950" />
+      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          {/* Logo & Brand Identity (Single-Line Resilient on All Screen Widths) */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+              <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6 text-slate-950" />
             </div>
-            <div>
-              <span className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white whitespace-nowrap">
                 Kamili<span className="text-emerald-400">OS</span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                  Enterprise
-                </span>
               </span>
-              <p className="text-[11px] text-slate-400 font-medium">Political Campaign Command Operating System</p>
+              <span className="hidden md:inline-block text-[11px] text-slate-400 font-medium border-l border-slate-800 pl-2 whitespace-nowrap">
+                Political Campaign Operating System
+              </span>
             </div>
           </div>
 
@@ -55,29 +55,46 @@ export default function LandingPage() {
             <a href="#compliance" className="hover:text-emerald-400 transition-colors">Data Privacy</a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
               href="/app"
-              className="hidden sm:inline-flex items-center justify-center text-xs font-semibold text-slate-300 hover:text-white px-4 py-2.5 rounded-lg border border-slate-800 hover:border-slate-700 transition-all"
+              className="hidden sm:inline-flex items-center justify-center text-xs font-semibold text-slate-300 hover:text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-lg border border-slate-800 hover:border-slate-700 transition-all whitespace-nowrap"
             >
-              Sign In to Command Portal
+              Sign In
             </Link>
             <Link
               href="/app"
-              className="inline-flex items-center justify-center gap-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-2.5 rounded-lg transition-all shadow-md shadow-emerald-500/20 font-bold"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg transition-all shadow-md shadow-emerald-500/20 font-bold whitespace-nowrap"
             >
-              Launch Live Demo
+              <span>Launch Live Demo</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-28 overflow-hidden">
-        {/* Subtle background glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-emerald-500/10 blur-[130px] pointer-events-none rounded-full" />
-        <div className="absolute top-1/3 left-1/4 w-[400px] h-[300px] bg-blue-600/10 blur-[140px] pointer-events-none rounded-full" />
+      {/* Hero Section with Cinematic Background Imagery & High-Tech Overlays */}
+      <section className="relative pt-20 pb-28 sm:pt-28 sm:pb-36 overflow-hidden">
+        {/* Cinematic Political Rally & Civic Assembly Background Photo */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
+          <img
+            src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?q=80&w=2070&auto=format&fit=crop"
+            alt="Kenyan Political Campaign Rally & Civic Assembly"
+            className="w-full h-full object-cover object-center scale-105 opacity-20 mix-blend-luminosity filter contrast-125 saturate-50"
+          />
+          {/* Depth Scrim & Color Grading Gradients */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-500/20 via-transparent to-transparent" />
+          
+          {/* Subtle Tactical Coordinate Grid Overlay */}
+          <div 
+            className="absolute inset-0 opacity-[0.08] bg-[linear-gradient(to_right,#10b981_1px,transparent_1px),linear-gradient(to_bottom,#10b981_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_70%,transparent_100%)]" 
+          />
+        </div>
+
+        {/* Ambient Glow Orbs */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-emerald-500/15 blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 left-1/4 w-[450px] h-[350px] bg-teal-500/10 blur-[150px] pointer-events-none rounded-full" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 text-xs font-semibold mb-8 backdrop-blur-sm animate-pulse">
