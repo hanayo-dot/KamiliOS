@@ -290,17 +290,17 @@ export const ROLE_PERMISSIONS: Record<UserRole, RolePermissions> = {
 };
 
 export const ROLE_LABELS: Record<UserRole, { title: string; badgeColor: string; tier: string }> = {
-  candidate: { title: 'Candidate (Aspirant)', badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30', tier: 'Executive Command' },
-  campaign_director: { title: 'Campaign Director', badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30', tier: 'Executive Command' },
-  campaign_manager: { title: 'Campaign Manager', badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30', tier: 'Operations Command' },
-  finance_officer: { title: 'Chief Finance Officer', badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30', tier: 'Treasury & Audit' },
-  regional_coordinator: { title: 'Regional Coordinator', badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30', tier: 'Field Leadership' },
-  constituency_coordinator: { title: 'Constituency Coordinator', badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30', tier: 'Field Leadership' },
-  ward_coordinator: { title: 'Ward Coordinator', badgeColor: 'bg-teal-500/10 text-teal-400 border-teal-500/30', tier: 'Grassroots Operations' },
+  candidate: { title: 'Candidate (Aspirant)', badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/40 font-bold', tier: 'Executive Command' },
+  campaign_director: { title: 'Campaign Director', badgeColor: 'bg-amber-500/10 text-amber-300 border-amber-500/30', tier: 'Executive Command' },
+  campaign_manager: { title: 'Campaign Manager', badgeColor: 'bg-blue-500/10 text-blue-300 border-blue-500/30', tier: 'Operations Command' },
+  finance_officer: { title: 'Chief Finance Officer', badgeColor: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30', tier: 'Treasury & Audit' },
+  regional_coordinator: { title: 'Regional Coordinator', badgeColor: 'bg-purple-500/10 text-purple-300 border-purple-500/30', tier: 'Field Leadership' },
+  constituency_coordinator: { title: 'Constituency Coordinator', badgeColor: 'bg-purple-500/10 text-purple-300 border-purple-500/30', tier: 'Field Leadership' },
+  ward_coordinator: { title: 'Ward Coordinator', badgeColor: 'bg-teal-500/10 text-teal-300 border-teal-500/30', tier: 'Grassroots Operations' },
   field_member: { title: 'Field Member / Volunteer', badgeColor: 'bg-slate-500/10 text-slate-300 border-slate-500/30', tier: 'Mobilization Field' },
-  events_coordinator: { title: 'Events & Logistics Coordinator', badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30', tier: 'Field Logistics' },
-  communications_officer: { title: 'Communications & Media Officer', badgeColor: 'bg-pink-500/10 text-pink-400 border-pink-500/30', tier: 'Strategic Comms' },
-  admin_staff: { title: 'Administrative Staff', badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30', tier: 'HQ Support' },
+  events_coordinator: { title: 'Events & Logistics Coordinator', badgeColor: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30', tier: 'Field Logistics' },
+  communications_officer: { title: 'Communications & Media Officer', badgeColor: 'bg-rose-500/10 text-rose-300 border-rose-500/30', tier: 'Strategic Comms' },
+  admin_staff: { title: 'Administrative Staff', badgeColor: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30', tier: 'HQ Support' },
 };
 
 export function getRolePermissions(role?: UserRole): RolePermissions {

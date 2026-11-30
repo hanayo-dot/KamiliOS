@@ -263,7 +263,7 @@ export default function CommunicationsModule() {
                 <button
                   type="submit"
                   disabled={isSendingSMS || !messageText.trim()}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
                 >
                   <Send className={`w-4 h-4 ${isSendingSMS ? 'animate-bounce' : ''}`} />
                   <span>{isSendingSMS ? 'Broadcasting via Africa\'s Talking...' : `Dispatch SMS to ${activeTarget.recipientCount} Agents`}</span>

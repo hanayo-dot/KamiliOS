@@ -75,11 +75,11 @@ function DashboardShell() {
               className="md:hidden p-2 -ml-1 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 border border-slate-800 transition"
               aria-label="Open Navigation Menu"
             >
-              <Menu className="w-5 h-5 text-emerald-400" />
+              <Menu className="w-5 h-5 text-amber-400" />
             </button>
 
-            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded-md flex items-center gap-1.5 truncate max-w-[150px] sm:max-w-xs md:max-w-none">
-              <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+            <span className="text-xs font-mono text-amber-300 bg-amber-950/40 border border-amber-500/30 px-2.5 py-1 rounded-md flex items-center gap-1.5 truncate max-w-[150px] sm:max-w-xs md:max-w-none shadow-sm shadow-amber-950/30">
+              <Lock className="w-3 h-3 text-amber-400 shrink-0" />
               <span className="truncate">
                 <span className="hidden sm:inline">Context: </span>
                 <strong className="text-white hidden sm:inline">{currentTenant.name}</strong>
@@ -102,7 +102,7 @@ function DashboardShell() {
               title="Return to Public Landing Page"
               className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-slate-800 hover:bg-slate-900 transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <ExternalLink className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span className="hidden md:inline">Landing Page</span>
             </Link>
 
@@ -187,7 +187,7 @@ function DashboardShell() {
         <button
           onClick={() => setActiveTab('dashboard')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
-            activeTab === 'dashboard' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'dashboard' ? 'text-amber-400 font-bold bg-amber-950/40' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <LayoutDashboard className="w-5 h-5 mb-0.5" />
@@ -197,7 +197,7 @@ function DashboardShell() {
         <button
           onClick={() => setActiveTab('command_centre')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
-            activeTab === 'command_centre' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'command_centre' ? 'text-amber-400 font-bold bg-amber-950/40' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <ShieldAlert className="w-5 h-5 mb-0.5" />
@@ -207,7 +207,7 @@ function DashboardShell() {
         <button
           onClick={() => setActiveTab('field_ops')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
-            activeTab === 'field_ops' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'field_ops' ? 'text-amber-400 font-bold bg-amber-950/40' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <MapPin className="w-5 h-5 mb-0.5" />
@@ -217,7 +217,7 @@ function DashboardShell() {
         <button
           onClick={() => setActiveTab('approvals')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition min-w-[56px] min-h-[48px] ${
-            activeTab === 'approvals' ? 'text-emerald-400 font-bold bg-emerald-950/40' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'approvals' ? 'text-amber-400 font-bold bg-amber-950/40' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <CheckCircle className="w-5 h-5 mb-0.5" />

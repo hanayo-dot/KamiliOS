@@ -113,7 +113,7 @@ export default function ApprovalsModule() {
                     </button>
                     <button
                       onClick={() => handleApproval(item.id, 'approved')}
-                      className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all"
+                      className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all"
                     >
                       <CheckCircle className="w-4 h-4" />
                       Grant Approval

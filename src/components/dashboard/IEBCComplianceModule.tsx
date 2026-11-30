@@ -84,13 +84,13 @@ export default function IEBCComplianceModule() {
             onClick={() => setShowCertificateModal(true)}
             className="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs flex items-center gap-1.5 transition-all"
           >
-            <Stamp className="w-4 h-4 text-emerald-400" />
+            <Stamp className="w-4 h-4 text-amber-400" />
             <span>Audit Seal</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-emerald-500/20"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-amber-500/20"
           >
             <Download className="w-4 h-4" />
             <span>Export IEBC Form CF-04</span>
@@ -416,7 +416,7 @@ export default function IEBCComplianceModule() {
                 onClick={() => {
                   window.print();
                 }}
-                className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Official Copy</span>

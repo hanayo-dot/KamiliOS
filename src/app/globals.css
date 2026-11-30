@@ -3,8 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --background: #020617;
-  --foreground: #f8fafc;
+  --background: #06070a;
+  --foreground: #f4f4f7;
+  --gold-primary: #d4a338;
+  --gold-glow: rgba(212, 163, 56, 0.15);
 }
 
 body {
@@ -14,52 +16,56 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Sleek Scrollbar for War Room */
+/* Custom Sleek Scrollbar for Sovereign War Room */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #08090d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #191c28;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #d4a338;
 }
 
-/* Kenyan Sovereign Palette Utilities */
+/* Sovereign Executive Glass Utilities */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(14, 17, 26, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(42, 49, 71, 0.7);
 }
 
 .glass-card {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(51, 65, 85, 0.4);
+  background: rgba(14, 17, 26, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(42, 49, 71, 0.5);
+}
+
+.sovereign-border-glow {
+  box-shadow: 0 0 25px -5px rgba(212, 163, 56, 0.15);
 }
 
 .war-room-pulse {
-  animation: pulse-emerald 2.5s infinite;
+  animation: pulse-gold 2.5s infinite;
 }
 
-@keyframes pulse-emerald {
+@keyframes pulse-gold {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.6;
-    transform: scale(1.08);
+    opacity: 0.65;
+    transform: scale(1.06);
   }
 }
 

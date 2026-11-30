@@ -129,14 +129,14 @@ export default function FinanceModule() {
               onClick={() => alert('IEBC Statutory Campaign Financing Return exported as audit-ready PDF/CSV')}
               className="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs flex items-center gap-2"
             >
-              <Download className="w-4 h-4 text-emerald-400" />
+              <Download className="w-4 h-4 text-amber-400" />
               IEBC Audit Export
             </button>
           )}
           {permissions.canSubmitExpenseClaim && (
             <button
               onClick={() => setShowModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-emerald-500/20"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-amber-500/20"
             >
               <Plus className="w-4 h-4" />
               Submit Expense Voucher
@@ -509,7 +509,7 @@ export default function FinanceModule() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold"
+                  className="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20 transition-all"
                 >
                   Submit for Candidate Sign-Off
                 </button>

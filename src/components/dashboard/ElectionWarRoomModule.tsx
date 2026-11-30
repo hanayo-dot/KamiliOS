@@ -222,10 +222,10 @@ export default function ElectionWarRoomModule() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <Vote className="w-5 h-5 text-emerald-400" />
+              <Vote className="w-5 h-5 text-amber-400" />
               Election Day War Room & Parallel Vote Tallying (PVT)
             </h2>
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono">
               <Radio className="w-3 h-3 animate-ping" />
               PVT Live
             </span>
@@ -241,11 +241,11 @@ export default function ElectionWarRoomModule() {
             onClick={() => setIsSimulatingLive(!isSimulatingLive)}
             className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
               isSimulatingLive
-                ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300 shadow-md shadow-emerald-950/40'
+                ? 'bg-amber-950/80 border-amber-500 text-amber-300 shadow-md shadow-amber-950/40'
                 : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
             }`}
           >
-            <Radio className={`w-3.5 h-3.5 ${isSimulatingLive ? 'text-emerald-400 animate-pulse' : 'text-slate-500'}`} />
+            <Radio className={`w-3.5 h-3.5 ${isSimulatingLive ? 'text-amber-400 animate-pulse' : 'text-slate-500'}`} />
             <span>{isSimulatingLive ? 'Live Ticker: ACTIVE' : 'Simulate Live Ticker'}</span>
           </button>
 
@@ -253,14 +253,14 @@ export default function ElectionWarRoomModule() {
             onClick={() => alert('Consolidated Form 34B Constituency Return exported as PDF')}
             className="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs flex items-center gap-1.5"
           >
-            <Download className="w-4 h-4 text-emerald-400" />
+            <Download className="w-4 h-4 text-amber-400" />
             <span className="hidden sm:inline">Export Form 34B</span>
             <span className="sm:hidden">Form 34B</span>
           </button>
 
           <button
             onClick={() => setShowTransmitModal(true)}
-            className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-emerald-500/20"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-amber-500/20"
           >
             <Plus className="w-4 h-4" />
             <span>Transmit Results</span>
@@ -270,35 +270,35 @@ export default function ElectionWarRoomModule() {
 
       {/* Live Stream Telemetry Alert Banner */}
       {liveTickerAlert && (
-        <div className="p-3.5 rounded-xl bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 text-xs font-semibold flex items-center gap-2.5 animate-pulse shadow-xl shadow-emerald-950/50">
+        <div className="p-3.5 rounded-xl bg-amber-950/80 border border-amber-500/60 text-amber-300 text-xs font-semibold flex items-center gap-2.5 animate-pulse shadow-xl shadow-amber-950/50">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
           </span>
           <span>{liveTickerAlert}</span>
         </div>
       )}
 
       {transmitNotice && (
-        <div className="p-4 rounded-xl bg-emerald-950/70 border border-emerald-500 text-emerald-200 text-xs flex items-center justify-between animate-in fade-in">
+        <div className="p-4 rounded-xl bg-amber-950/70 border border-amber-500 text-amber-200 text-xs flex items-center justify-between animate-in fade-in">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{transmitNotice}</span>
           </div>
-          <button onClick={() => setTransmitNotice(null)} className="text-[11px] font-bold text-emerald-400 underline">
+          <button onClick={() => setTransmitNotice(null)} className="text-[11px] font-bold text-amber-400 underline">
             Dismiss
           </button>
         </div>
       )}
 
       {/* Main War Room Live Telemetry Banner (Race Horse Comparison) */}
-      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-500/30 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
                 Official County Tally
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -306,7 +306,7 @@ export default function ElectionWarRoomModule() {
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Projected Winner: <span className="text-emerald-400">{metrics.projectedWinner}</span>
+              Projected Winner: <span className="text-amber-400">{metrics.projectedWinner}</span>
             </h3>
             <p className="text-xs text-slate-400 mt-1">
               Lead Margin: <strong className="text-white">+{metrics.leadMarginVotes.toLocaleString()} votes (+{metrics.leadMarginPercent}%)</strong> • 83% Mathematical Confidence
@@ -320,7 +320,7 @@ export default function ElectionWarRoomModule() {
             </div>
             <div className="h-7 w-px bg-slate-800 hidden sm:block" />
             <div>
-              <div className="text-xl sm:text-2xl font-extrabold text-emerald-400">{metrics.vaultCompletionPercent}%</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-amber-400">{metrics.vaultCompletionPercent}%</div>
               <div className="text-[11px] text-slate-400">Form 34A Vaulted</div>
             </div>
             {metrics.discrepanciesCount > 0 && (
@@ -586,7 +586,7 @@ export default function ElectionWarRoomModule() {
               <span className="text-xs text-slate-400">Form 34A Vault Status: Certified Cryptographic Replica</span>
               <button
                 onClick={() => window.print()}
-                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Certified 34A</span>
@@ -622,7 +622,7 @@ export default function ElectionWarRoomModule() {
                   placeholder="e.g., Lavington Primary School"
                   value={tStationName}
                   onChange={(e) => setTStationName(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -656,7 +656,7 @@ export default function ElectionWarRoomModule() {
                 <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">Candidate Vote Count</span>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-emerald-400 font-medium mb-1">Johnson Sakaja</label>
+                    <label className="block text-amber-400 font-medium mb-1">Johnson Sakaja</label>
                     <input
                       type="number"
                       required
@@ -685,7 +685,7 @@ export default function ElectionWarRoomModule() {
                   id="agentSignCheck"
                   checked={tAgentSigned}
                   onChange={(e) => setTAgentSigned(e.target.checked)}
-                  className="rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0"
+                  className="rounded border-slate-800 bg-slate-900 text-amber-500 focus:ring-0"
                 />
                 <label htmlFor="agentSignCheck" className="text-slate-300 text-[11px]">
                   Party Agent inspected & signed physical Form 34A on site
@@ -702,7 +702,7 @@ export default function ElectionWarRoomModule() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
+                  className="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
                 >
                   <Vote className="w-3.5 h-3.5" />
                   <span>Transmit to War Room</span>
