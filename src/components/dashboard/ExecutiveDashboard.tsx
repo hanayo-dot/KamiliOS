@@ -99,7 +99,7 @@ export default function ExecutiveDashboard({ onNavigate }: { onNavigate: (tab: s
       </div>
 
       {/* Key Executive Performance Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-6">
         <div 
           onClick={() => onNavigate('field_ops')}
           className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-all group"

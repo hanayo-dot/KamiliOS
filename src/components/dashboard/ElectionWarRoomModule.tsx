@@ -313,22 +313,22 @@ export default function ElectionWarRoomModule() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-right">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-left sm:text-right pt-2 sm:pt-0">
             <div>
-              <div className="text-2xl font-extrabold text-white">{metrics.overallTurnoutPercent}%</div>
-              <div className="text-xs text-slate-400">Voter Turnout</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-white">{metrics.overallTurnoutPercent}%</div>
+              <div className="text-[11px] text-slate-400">Voter Turnout</div>
             </div>
-            <div className="h-8 w-px bg-slate-800" />
+            <div className="h-7 w-px bg-slate-800 hidden sm:block" />
             <div>
-              <div className="text-2xl font-extrabold text-emerald-400">{metrics.vaultCompletionPercent}%</div>
-              <div className="text-xs text-slate-400">Form 34A Vaulted</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-emerald-400">{metrics.vaultCompletionPercent}%</div>
+              <div className="text-[11px] text-slate-400">Form 34A Vaulted</div>
             </div>
             {metrics.discrepanciesCount > 0 && (
               <>
-                <div className="h-8 w-px bg-slate-800" />
+                <div className="h-7 w-px bg-slate-800 hidden sm:block" />
                 <div>
-                  <div className="text-2xl font-extrabold text-red-400">{metrics.discrepanciesCount}</div>
-                  <div className="text-xs text-red-400 font-semibold">Flagged Stations</div>
+                  <div className="text-xl sm:text-2xl font-extrabold text-red-400">{metrics.discrepanciesCount}</div>
+                  <div className="text-[11px] text-red-400 font-semibold">Flagged Stations</div>
                 </div>
               </>
             )}
@@ -349,7 +349,7 @@ export default function ElectionWarRoomModule() {
           </div>
 
           {/* Candidate Metric Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 pt-2">
             {candidates.map((cand) => (
               <div key={cand.name} className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">

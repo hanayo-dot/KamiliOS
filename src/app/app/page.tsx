@@ -15,6 +15,7 @@ import CommunicationsModule from '@/components/dashboard/CommunicationsModule';
 import IEBCComplianceModule from '@/components/dashboard/IEBCComplianceModule';
 import ElectionWarRoomModule from '@/components/dashboard/ElectionWarRoomModule';
 import DemoPersonaSwitcher from '@/components/common/DemoPersonaSwitcher';
+import { useTabMinimization } from '@/utils/useTabMinimization';
 import Link from 'next/link';
 import { 
   Bell, 
@@ -39,6 +40,9 @@ function DashboardShell() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { currentTenant, currentUser } = useTenant();
   const { isOnline, queuedCount } = useOfflineSync();
+
+  // Ambient Tab Minimization Intelligence (Page Visibility Live Telemetry)
+  useTabMinimization({ activeTab });
 
   // Guard: Automatically redirect if active tab is forbidden for current role
   useEffect(() => {
@@ -74,11 +78,15 @@ function DashboardShell() {
               <Menu className="w-5 h-5 text-emerald-400" />
             </button>
 
-            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded-md flex items-center gap-1.5 truncate max-w-[180px] sm:max-w-none">
+            <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/20 px-2.5 py-1 rounded-md flex items-center gap-1.5 truncate max-w-[150px] sm:max-w-xs md:max-w-none">
               <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
-              <span className="truncate">Context: <strong className="text-white">{currentTenant.name}</strong></span>
+              <span className="truncate">
+                <span className="hidden sm:inline">Context: </span>
+                <strong className="text-white hidden sm:inline">{currentTenant.name}</strong>
+                <strong className="text-white sm:hidden">{currentTenant.candidateName}</strong>
+              </span>
             </span>
-            <div className="hidden lg:flex items-center gap-1.5">
+            <div className="hidden xl:flex items-center gap-1.5">
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${roleInfo.badgeColor}`}>
                 {roleInfo.title}
               </span>
@@ -120,7 +128,7 @@ function DashboardShell() {
         </header>
 
         {/* Dynamic Module Rendering */}
-        <main className="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 pb-32 sm:pb-24">
+        <main className="p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-5 sm:space-y-6 pb-28 sm:pb-24">
           {!isTabAllowed(currentUser?.role, activeTab) ? (
             <div className="p-12 text-center rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
               <ShieldAlert className="w-12 h-12 text-amber-400 mx-auto" />
