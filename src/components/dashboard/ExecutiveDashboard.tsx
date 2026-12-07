@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function ExecutiveDashboard({ onNavigate }: { onNavigate: (tab: string) => void }) {
-  const { currentTenant, currentUser, users, reports, expenses, incidents, events, approvals, handleApproval } = useTenant();
+  const { currentTenant, currentUser, users, reports, expenses, incidents, events, approvals, preferences, handleApproval } = useTenant();
   const permissions = getRolePermissions(currentUser?.role);
   const roleInfo = ROLE_LABELS[currentUser?.role || 'field_member'];
   const isCandidate = currentUser?.role === 'candidate';
@@ -77,6 +77,11 @@ export default function ExecutiveDashboard({ onNavigate }: { onNavigate: (tab: s
               <p className="text-xs sm:text-sm text-stone-600 mt-1">
                 Campaign situational brief for <strong className="text-stone-900">{currentTenant.name}</strong> • {formattedToday}.
               </p>
+              {preferences.showCampaignSlogan && currentTenant.slogan && (
+                <p className="text-xs font-semibold text-teal-700 mt-1 italic">
+                  &ldquo;{currentTenant.slogan}&rdquo;
+                </p>
+              )}
             </div>
           </div>
 
