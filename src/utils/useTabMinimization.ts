@@ -9,35 +9,34 @@ interface TabMinimizationOptions {
   unreadCount?: number;
 }
 
-export function useTabMinimization({ activeTab, leadCandidateMargin, unreadCount = 0 }: TabMinimizationOptions = {}) {
+export function useTabMinimization({ leadCandidateMargin }: TabMinimizationOptions = {}) {
   const { currentTenant, approvals } = useTenant();
   const pendingApprovalsCount = approvals.filter(a => a.status === 'pending').length;
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    const originalTitle = 'KamiliOS — Sovereign Political Campaign Operating System';
+    const originalTitle = `${currentTenant.name} — Command Centre`;
+    document.title = originalTitle;
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        // Tab has been minimized or user switched away
         let frame = 0;
         const frames = [
-          `🔴 LIVE PVT: ${currentTenant.candidateName.split(' ')[0]} ${leadCandidateMargin || 'Leading'} | KamiliOS`,
-          pendingApprovalsCount > 0 
-            ? `⚡ (${pendingApprovalsCount}) Approvals Pending | KamiliOS War Room`
-            : `🛡️ Air-Gapped KMS: ${currentTenant.encryptionKeyId.slice(0, 14)}... | KamiliOS`,
-          `🇰🇪 ${currentTenant.name} (${currentTenant.position})`,
+          pendingApprovalsCount > 0
+            ? `(${pendingApprovalsCount}) Pending Sign-Offs | ${currentTenant.candidateName}`
+            : `Live Command Centre | ${currentTenant.candidateName}`,
+          leadCandidateMargin
+            ? `PVT Update: ${leadCandidateMargin} | ${currentTenant.name}`
+            : `${currentTenant.name} (${currentTenant.region})`,
         ];
 
         document.title = frames[0];
 
-        // Gently cycle title every 3.5 seconds while minimized so user has ambient situational awareness
         intervalRef.current = setInterval(() => {
           frame = (frame + 1) % frames.length;
           document.title = frames[frame];
-        }, 3500);
+        }, 4000);
       } else {
-        // Tab is active & restored
         if (intervalRef.current) {
           clearInterval(intervalRef.current);
           intervalRef.current = null;

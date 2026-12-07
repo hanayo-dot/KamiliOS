@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 export interface QueuedPayload {
   id: string;
   tenantId: string;
-  type: 'field_report' | 'incident' | 'expense';
+  type: 'field_report' | 'incident' | 'expense' | 'form_34a';
   payload: any;
   timestamp: string;
   gpsCoordinates?: {
@@ -107,7 +107,7 @@ export function useOfflineSync() {
   }, []);
 
   const queueItem = useCallback((
-    type: 'field_report' | 'incident' | 'expense',
+    type: 'field_report' | 'incident' | 'expense' | 'form_34a',
     tenantId: string,
     payload: any,
     gpsCoordinates?: { latitude: number; longitude: number; accuracy: number },

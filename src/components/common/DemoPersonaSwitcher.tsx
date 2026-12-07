@@ -1,23 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTenant } from '@/context/TenantContext';
 import { ROLE_LABELS, getRolePermissions } from '@/utils/rbac';
-import { 
-  Users, 
-  Crown, 
-  Briefcase, 
-  Wallet, 
-  MapPin, 
-  CheckCircle2, 
-  Building, 
-  RotateCcw, 
-  Key, 
-  ChevronUp, 
-  ChevronDown, 
-  Sparkles,
+import {
+  Users,
+  CheckCircle2,
+  Building,
+  RotateCcw,
   ShieldCheck,
-  X
+  ChevronUp,
+  ChevronDown,
+  UserCog,
+  X,
 } from 'lucide-react';
 
 interface DemoPersonaSwitcherProps {
@@ -27,16 +22,27 @@ interface DemoPersonaSwitcherProps {
 export default function DemoPersonaSwitcher({ onRoleSwitch }: DemoPersonaSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
-  const { 
-    currentTenant, 
-    allTenants, 
-    switchTenant, 
-    currentUser, 
-    switchUserRole, 
-    users, 
-    resetToDefaultData 
+  // Platform admin tenant-switching is strictly hidden from candidates/users unless ?platform_admin=1 is in URL
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+
+  const {
+    currentTenant,
+    allTenants,
+    switchTenant,
+    currentUser,
+    switchUserRole,
+    users,
+    resetToDefaultData,
   } = useTenant();
 
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      setIsPlatformAdmin(params.get('platform_admin') === '1');
+    }
+  }, []);
+
+  const activeUsers = users.filter(u => u.status === 'active');
   const roleInfo = ROLE_LABELS[currentUser?.role || 'field_member'];
 
   const triggerFeedback = (msg: string) => {
@@ -48,7 +54,7 @@ export default function DemoPersonaSwitcher({ onRoleSwitch }: DemoPersonaSwitche
     switchUserRole(userId);
     const user = users.find(u => u.id === userId);
     if (user) {
-      triggerFeedback(`Switched to: ${user.name} (${ROLE_LABELS[user.role].title})`);
+      triggerFeedback(`Switched view to ${user.name} (${ROLE_LABELS[user.role].title})`);
       if (onRoleSwitch) {
         const perms = getRolePermissions(user.role);
         onRoleSwitch(perms.defaultTab);
@@ -59,81 +65,81 @@ export default function DemoPersonaSwitcher({ onRoleSwitch }: DemoPersonaSwitche
   const handleSelectTenant = (tenantId: string) => {
     switchTenant(tenantId);
     const tenant = allTenants.find(t => t.id === tenantId);
-    triggerFeedback(`Switched Campaign: ${tenant?.name}`);
+    triggerFeedback(`Switched workspace: ${tenant?.name}`);
   };
 
   const handleResetData = () => {
-    if (confirm('Reset all demo state (expenses, tallies, approvals, incident logs) to seed defaults?')) {
+    if (confirm('Reset workspace data (events, expenses, tallies, approvals, operatives) to defaults?')) {
       resetToDefaultData();
-      triggerFeedback('All demo state reset to seed defaults.');
+      triggerFeedback('Workspace data reset to defaults.');
       setIsOpen(false);
     }
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 print:hidden font-sans">
+    <div className="fixed bottom-20 md:bottom-4 right-4 z-50 print:hidden font-sans">
       {/* Toast Notification */}
       {feedbackMsg && (
-        <div className="mb-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-500/50 text-amber-300 text-xs font-medium shadow-2xl flex items-center gap-2 animate-bounce">
-          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+        <div className="mb-2 px-3.5 py-2 rounded-xl bg-white border border-teal-300 text-teal-900 text-xs font-medium shadow-xl flex items-center gap-2 animate-scale-in">
+          <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
           <span>{feedbackMsg}</span>
         </div>
       )}
 
       {/* Popover Panel */}
       {isOpen && (
-        <div className="mb-2 w-80 sm:w-96 rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-slate-800 shadow-2xl p-4 text-slate-100 space-y-4 max-h-[78vh] overflow-y-auto">
+        <div className="mb-2 w-80 sm:w-96 rounded-2xl bg-white/95 backdrop-blur-xl border border-stone-200 shadow-2xl p-4 text-stone-900 space-y-4 max-h-[78vh] overflow-y-auto animate-scale-in">
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-3 border-b border-stone-200">
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <Sparkles className="w-4 h-4" />
+              <div className="h-7 w-7 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700">
+                <UserCog className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Demo Persona Hub</h4>
-                <p className="text-[10px] text-slate-400">1-Click intra-campaign role switching</p>
+                <h4 className="text-sm font-bold text-stone-900">Campaign Team View</h4>
+                <p className="text-[10px] text-stone-500">Preview portal as any authorized staff role</p>
               </div>
             </div>
-            <button 
+            <button
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-              aria-label="Close Persona Switcher"
+              className="p-1 rounded-lg text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition"
+              aria-label="Close Team View Switcher"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Quick Persona Selection */}
+          {/* Intra-Campaign Role Selection (Strictly scoped to THIS campaign only) */}
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
-              <Users className="w-3 h-3 text-amber-400" />
-              Switch Active User & RBAC Role
+            <label className="text-[10px] uppercase font-bold text-stone-500 tracking-wider flex items-center gap-1.5">
+              <Users className="w-3 h-3 text-teal-700" />
+              Switch Staff Account ({currentTenant.candidateName} Team)
             </label>
             <div className="grid grid-cols-1 gap-1.5">
-              {users.map(u => {
+              {activeUsers.map(u => {
                 const isSelected = u.id === currentUser?.id;
                 const info = ROLE_LABELS[u.role];
                 return (
                   <button
                     key={u.id}
                     onClick={() => handleSelectUser(u.id)}
-                    className={`flex items-center justify-between p-2 rounded-xl text-left border transition ${
+                    className={`flex items-center justify-between p-2 rounded-xl text-left border transition-all ${
                       isSelected
-                        ? 'bg-amber-950/40 border-amber-500/60 text-white'
-                        : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-300'
+                        ? 'bg-teal-50 border-teal-300 text-stone-900 shadow-sm'
+                        : 'bg-[#f8f9f7] border-stone-200/80 hover:border-teal-200 text-stone-700'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold text-amber-400">
+                      <div className="w-7 h-7 rounded-full bg-white border border-stone-200 overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold text-teal-700">
                         {u.name.charAt(0)}
                       </div>
                       <div className="truncate">
-                        <div className="text-xs font-semibold truncate text-white">{u.name}</div>
-                        <div className="text-[10px] text-slate-400">{info?.title || u.role}</div>
+                        <div className="text-xs font-semibold truncate text-stone-900">{u.name}</div>
+                        <div className="text-[10px] text-stone-500 truncate">{info?.title || u.role}</div>
                       </div>
                     </div>
                     {isSelected && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-teal-700 text-white shrink-0">
                         ACTIVE
                       </span>
                     )}
@@ -143,52 +149,56 @@ export default function DemoPersonaSwitcher({ onRoleSwitch }: DemoPersonaSwitche
             </div>
           </div>
 
-          {/* Multi-Tenant Switcher */}
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
-              <Building className="w-3 h-3 text-amber-400" />
-              Sovereign Campaign Partition
-            </label>
-            <div className="grid grid-cols-1 gap-1.5">
-              {allTenants.map(t => {
-                const isSelected = t.id === currentTenant.id;
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => handleSelectTenant(t.id)}
-                    className={`flex items-center justify-between p-2 rounded-xl text-left border transition text-xs ${
-                      isSelected
-                        ? 'bg-amber-950/40 border-amber-500/50 text-white font-semibold'
-                        : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 text-slate-300'
-                    }`}
-                  >
-                    <div className="truncate">
-                      <span className="block truncate">{t.candidateName}</span>
-                      <span className="block text-[10px] text-slate-400 capitalize">{t.tier} Tier • {t.region}</span>
-                    </div>
-                    {isSelected && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                        LIVE
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+          {/* Strictly hidden internal platform admin switcher (only visible via ?platform_admin=1) */}
+          {isPlatformAdmin && (
+            <div className="space-y-2 pt-2 border-t border-stone-200">
+              <label className="text-[10px] uppercase font-bold text-amber-700 tracking-wider flex items-center gap-1.5">
+                <Building className="w-3 h-3 text-amber-600" />
+                Internal Admin: Provisioned Workspaces
+              </label>
+              <div className="grid grid-cols-1 gap-1.5">
+                {allTenants.map(t => {
+                  const isSelected = t.id === currentTenant.id;
+                  return (
+                    <button
+                      key={t.id}
+                      onClick={() => handleSelectTenant(t.id)}
+                      className={`flex items-center justify-between p-2 rounded-xl text-left border transition-all text-xs ${
+                        isSelected
+                          ? 'bg-amber-50 border-amber-300 text-stone-900 font-semibold shadow-sm'
+                          : 'bg-[#f8f9f7] border-stone-200/80 hover:border-amber-200 text-stone-700'
+                      }`}
+                    >
+                      <div className="truncate">
+                        <span className="block truncate">{t.candidateName}</span>
+                        <span className="block text-[10px] text-stone-500 capitalize">
+                          {t.tier} Tier • {t.region}
+                        </span>
+                      </div>
+                      {isSelected && (
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-amber-600 text-white font-bold">
+                          LIVE
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Security & Reset Footer */}
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-            <div className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
-              <Key className="w-3 h-3 text-amber-400" />
-              {currentTenant.encryptionKeyId}
+          {/* Footer */}
+          <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
+            <div className="flex items-center gap-1 text-[10px] text-teal-800 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-teal-700" />
+              Private Session Encrypted
             </div>
             <button
               onClick={handleResetData}
-              className="flex items-center gap-1 text-[10px] text-rose-400 hover:text-rose-300 hover:underline"
+              className="flex items-center gap-1 text-[10px] text-rose-600 hover:text-rose-700 hover:underline font-semibold"
             >
               <RotateCcw className="w-3 h-3" />
-              Reset Seed Data
+              Reset Workspace
             </button>
           </div>
         </div>
@@ -197,24 +207,26 @@ export default function DemoPersonaSwitcher({ onRoleSwitch }: DemoPersonaSwitche
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-slate-850 border border-amber-500/40 hover:border-amber-400 shadow-xl shadow-amber-950/50 backdrop-blur-md transition-all group"
+        className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-white border border-teal-200 hover:border-teal-400 shadow-lg shadow-stone-900/10 backdrop-blur-md transition-all btn-tactile group"
       >
-        <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-bold text-slate-950 text-xs">
+        <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-teal-700 to-emerald-600 flex items-center justify-center font-bold text-white text-xs">
           {currentUser?.name?.charAt(0) || 'K'}
         </div>
         <div className="text-left hidden sm:block">
-          <div className="text-xs font-bold text-white flex items-center gap-1">
-            {currentUser?.name || 'Persona'}
-            <span className="text-[10px] font-mono font-normal text-amber-400">({roleInfo?.title})</span>
+          <div className="text-xs font-bold text-stone-900 flex items-center gap-1">
+            {currentUser?.name || 'User'}
+            <span className="text-[10px] font-mono font-semibold text-teal-700">
+              ({roleInfo?.title})
+            </span>
           </div>
-          <div className="text-[10px] text-slate-400 capitalize">
-            {currentTenant.tier} • {currentTenant.region}
+          <div className="text-[10px] text-stone-500">
+            Switch Campaign Role
           </div>
         </div>
         {isOpen ? (
-          <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-white" />
+          <ChevronDown className="w-4 h-4 text-stone-400 group-hover:text-teal-700 transition-colors" />
         ) : (
-          <ChevronUp className="w-4 h-4 text-slate-400 group-hover:text-white" />
+          <ChevronUp className="w-4 h-4 text-stone-400 group-hover:text-teal-700 transition-colors" />
         )}
       </button>
     </div>

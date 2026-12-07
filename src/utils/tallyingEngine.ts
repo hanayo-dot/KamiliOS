@@ -1,3 +1,5 @@
+import { CampaignTenant } from '@/types/campaign';
+
 export interface PollingStationResult {
   id: string;
   stationName: string;
@@ -14,6 +16,8 @@ export interface PollingStationResult {
   agentPhone: string;
   checkInStatus: 'checked_in' | 'pending' | 'absent';
   reportedAt: string;
+  channel?: 'Agent Mobile App' | 'USSD *384*27#' | 'Ward Coordinator Relay';
+  gps?: string;
   form34A: {
     uploaded: boolean;
     photoUrl?: string;
@@ -71,6 +75,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 733 445 566',
     checkInStatus: 'checked_in',
     reportedAt: '18:42:15',
+    channel: 'Agent Mobile App',
+    gps: '-1.2635, 36.8142 (±11m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1568667256549-094345857637?w=800',
@@ -105,6 +111,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 721 998 877',
     checkInStatus: 'checked_in',
     reportedAt: '18:55:02',
+    channel: 'Agent Mobile App',
+    gps: '-1.2636, 36.8143 (±9m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800',
@@ -124,7 +132,7 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     stationName: 'Olympic Primary School',
     code: '047-08-014',
     constituency: 'Kibra Constituency',
-    ward: 'Sarang\'ombe Ward',
+    ward: "Sarang'ombe Ward",
     streamNumber: 1,
     registeredVoters: 700,
     votesCast: 512,
@@ -139,6 +147,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 701 112 233',
     checkInStatus: 'checked_in',
     reportedAt: '19:10:40',
+    channel: 'Agent Mobile App',
+    gps: '-1.3127, 36.7885 (±14m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800',
@@ -153,7 +163,7 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     stationName: 'Olympic Primary School',
     code: '047-08-015',
     constituency: 'Kibra Constituency',
-    ward: 'Sarang\'ombe Ward',
+    ward: "Sarang'ombe Ward",
     streamNumber: 2,
     registeredVoters: 700,
     votesCast: 495,
@@ -168,6 +178,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 712 334 455',
     checkInStatus: 'checked_in',
     reportedAt: '19:18:12',
+    channel: 'USSD *384*27#',
+    gps: '-1.3128, 36.7886 (±20m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1554415707-9e49fa74a96b?w=800',
@@ -197,6 +209,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 722 778 899',
     checkInStatus: 'checked_in',
     reportedAt: '19:24:55',
+    channel: 'Agent Mobile App',
+    gps: '-1.2819, 36.8442 (±12m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1568667256549-094345857637?w=800',
@@ -210,7 +224,7 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     id: 'ps-06',
     stationName: 'Moi Educational Centre',
     code: '047-06-031',
-    constituency: 'Lang\'ata Constituency',
+    constituency: "Lang'ata Constituency",
     ward: 'South C Ward',
     streamNumber: 1,
     registeredVoters: 680,
@@ -226,6 +240,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 734 556 677',
     checkInStatus: 'checked_in',
     reportedAt: '19:35:10',
+    channel: 'Agent Mobile App',
+    gps: '-1.3204, 36.8240 (±10m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800',
@@ -255,6 +271,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 711 889 900',
     checkInStatus: 'checked_in',
     reportedAt: '19:42:00',
+    channel: 'Agent Mobile App',
+    gps: '-1.2498, 36.8981 (±13m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800',
@@ -262,7 +280,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
       presidingOfficerSigned: true,
       agentSigned: false,
       discrepancyFlagged: true,
-      discrepancyNotes: 'FATAL DISCREPANCY: Votes cast (640) exceeds registered voters (600). Form 34A rejected by party agent.',
+      discrepancyNotes:
+        'FATAL DISCREPANCY: Votes cast (640) exceeds registered voters (600). Form 34A rejected by party agent.',
     },
   },
   {
@@ -285,6 +304,8 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
     agentPhone: '+254 702 445 566',
     checkInStatus: 'checked_in',
     reportedAt: '19:50:33',
+    channel: 'Ward Coordinator Relay',
+    gps: '-1.2248, 36.8992 (±16m)',
     form34A: {
       uploaded: true,
       photoUrl: 'https://images.unsplash.com/photo-1554415707-9e49fa74a96b?w=800',
@@ -296,14 +317,120 @@ export const INITIAL_POLLING_STATIONS: PollingStationResult[] = [
   },
 ];
 
+export function getInitialStationsForTenant(tenant: CampaignTenant): PollingStationResult[] {
+  if (tenant.id === 'tenant-nairobi-gov') {
+    return INITIAL_POLLING_STATIONS;
+  }
+
+  const lead = tenant.candidateName;
+  const opp = tenant.primaryChallenger || 'Main Challenger';
+  const defaultConstituency = tenant.constituencies?.[0] || tenant.region;
+
+  if (tenant.id === 'tenant-kisumu-central') {
+    return [
+      {
+        id: 'ps-ksm-01',
+        stationName: 'Kondele Primary School',
+        code: '042-01-011',
+        constituency: defaultConstituency,
+        ward: 'Kondele Ward',
+        streamNumber: 1,
+        registeredVoters: 640,
+        votesCast: 482,
+        validVotes: 478,
+        rejectedVotes: 4,
+        candidateVotes: { [lead]: 315, [opp]: 158, 'Other Aspirants': 5 },
+        agentName: 'Peter Otieno',
+        agentPhone: '+254 724 111 222',
+        checkInStatus: 'checked_in',
+        reportedAt: '18:45:10',
+        channel: 'Agent Mobile App',
+        gps: '-0.0861, 34.7748 (±10m)',
+        form34A: {
+          uploaded: true,
+          photoUrl: 'https://images.unsplash.com/photo-1568667256549-094345857637?w=800',
+          qrHash: 'IEBC-34A-KSM-04201011-A101',
+          presidingOfficerSigned: true,
+          agentSigned: true,
+          discrepancyFlagged: false,
+        },
+      },
+      {
+        id: 'ps-ksm-02',
+        stationName: 'Manyatta Arab Primary',
+        code: '042-01-018',
+        constituency: defaultConstituency,
+        ward: 'Manyatta B Ward',
+        streamNumber: 2,
+        registeredVoters: 610,
+        votesCast: 445,
+        validVotes: 441,
+        rejectedVotes: 4,
+        candidateVotes: { [lead]: 289, [opp]: 147, 'Other Aspirants': 5 },
+        agentName: 'Sharon Akinyi',
+        agentPhone: '+254 712 345 678',
+        checkInStatus: 'checked_in',
+        reportedAt: '19:02:33',
+        channel: 'Agent Mobile App',
+        gps: '-0.0921, 34.7822 (±12m)',
+        form34A: {
+          uploaded: true,
+          photoUrl: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800',
+          qrHash: 'IEBC-34A-KSM-04201018-B204',
+          presidingOfficerSigned: true,
+          agentSigned: true,
+          discrepancyFlagged: false,
+        },
+      },
+    ];
+  }
+
+  return [
+    {
+      id: `ps-${tenant.id}-01`,
+      stationName: `${tenant.region} Central Primary School`,
+      code: '001-01-001',
+      constituency: defaultConstituency,
+      ward: 'Central Ward',
+      streamNumber: 1,
+      registeredVoters: 650,
+      votesCast: 470,
+      validVotes: 466,
+      rejectedVotes: 4,
+      candidateVotes: { [lead]: 302, [opp]: 159, 'Other Aspirants': 5 },
+      agentName: 'Field Agent 01',
+      agentPhone: '+254 721 334 455',
+      checkInStatus: 'checked_in',
+      reportedAt: '18:50:00',
+      channel: 'Agent Mobile App',
+      gps: '-4.0435, 39.6682 (±14m)',
+      form34A: {
+        uploaded: true,
+        photoUrl: 'https://images.unsplash.com/photo-1568667256549-094345857637?w=800',
+        qrHash: `IEBC-34A-${tenant.id.slice(-3).toUpperCase()}-001`,
+        presidingOfficerSigned: true,
+        agentSigned: true,
+        discrepancyFlagged: false,
+      },
+    },
+  ];
+}
+
 export function computeWarRoomMetrics(
   stations: PollingStationResult[],
   leadCandidate = 'Johnson Sakaja',
-  opponentCandidate = 'Polycarp Igathe'
+  opponentCandidate = 'Polycarp Igathe',
+  options?: {
+    totalStations?: number;
+    registeredVoters?: number;
+    leadParty?: string;
+    opponentParty?: string;
+  }
 ): { metrics: WarRoomMetrics; candidates: CandidateTally[] } {
   const reportedStations = stations.filter(s => s.votesCast > 0);
-  const totalStations = 3398; // Total Nairobi County Polling Stations
-  const scalingFactor = 3398 / Math.max(1, stations.length);
+  const totalStations = options?.totalStations || 3398;
+  const totalRegisteredCounty = options?.registeredVoters || 2415310;
+  const scalingFactor = totalStations / Math.max(1, stations.length);
 
   let leadVotes = 0;
   let opponentVotes = 0;
@@ -323,7 +450,6 @@ export function computeWarRoomMetrics(
     if (s.form34A.discrepancyFlagged) flaggedCount++;
   });
 
-  // Scale totals to display county-wide realistic scale
   const scaledLead = Math.round(leadVotes * scalingFactor * 0.82);
   const scaledOpponent = Math.round(opponentVotes * scalingFactor * 0.82);
   const scaledOther = Math.round(otherVotes * scalingFactor * 0.82);
@@ -331,47 +457,47 @@ export function computeWarRoomMetrics(
 
   const leadPct = Number(((scaledLead / grandTotal) * 100).toFixed(1));
   const oppPct = Number(((scaledOpponent / grandTotal) * 100).toFixed(1));
-  const otherPct = Number((100 - leadPct - oppPct).toFixed(1));
+  const otherPct = Math.max(0, Number((100 - leadPct - oppPct).toFixed(1)));
 
   const candidates: CandidateTally[] = [
     {
       name: leadCandidate,
-      party: 'UDA / Kenya Kwanza',
+      party: options?.leadParty || 'UDA / Kenya Kwanza',
       avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
       votes: scaledLead,
       percentage: leadPct,
-      color: '#10b981', // Emerald
+      color: '#0f766e',
     },
     {
       name: opponentCandidate,
-      party: 'Jubilee / Azimio',
+      party: options?.opponentParty || 'Main Challenger',
       avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
       votes: scaledOpponent,
       percentage: oppPct,
-      color: '#3b82f6', // Blue
+      color: '#d97706',
     },
     {
-      name: 'Other Candidates (5 Combined)',
-      party: 'Independent Alliance',
+      name: 'Other Candidates (Combined)',
+      party: 'Independent / Other Parties',
       avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
       votes: scaledOther,
       percentage: otherPct,
-      color: '#64748b', // Slate
+      color: '#a8a29e',
     },
   ];
 
   const turnoutPct = totalRegistered > 0 ? Number(((totalCast / totalRegistered) * 100).toFixed(1)) : 68.4;
-  const reportingProgress = Number(((reportedStations.length / stations.length) * 100).toFixed(1));
+  const reportingProgress = Number(((reportedStations.length / Math.max(1, stations.length)) * 100).toFixed(1));
   const vaultProgress = Number(((uploaded34ACount / Math.max(1, stations.length)) * 100).toFixed(1));
 
   const metrics: WarRoomMetrics = {
     totalStationsCount: totalStations,
-    reportedStationsCount: Math.round(reportedStations.length * (totalStations / stations.length)),
+    reportedStationsCount: Math.round(reportedStations.length * (totalStations / Math.max(1, stations.length))),
     reportingProgressPercent: reportingProgress,
-    totalRegisteredVoters: 2415310, // Actual registered voters in Nairobi
-    totalVotesCast: Math.round(2415310 * (turnoutPct / 100)),
+    totalRegisteredVoters: totalRegisteredCounty,
+    totalVotesCast: Math.round(totalRegisteredCounty * (turnoutPct / 100)),
     overallTurnoutPercent: turnoutPct,
-    form34AUploadCount: Math.round(uploaded34ACount * (totalStations / stations.length)),
+    form34AUploadCount: Math.round(uploaded34ACount * (totalStations / Math.max(1, stations.length))),
     vaultCompletionPercent: vaultProgress,
     discrepanciesCount: flaggedCount,
     projectedWinner: leadVotes >= opponentVotes ? leadCandidate : opponentCandidate,
@@ -380,4 +506,25 @@ export function computeWarRoomMetrics(
   };
 
   return { metrics, candidates };
+}
+
+export function generateForm34BCSV(
+  tenant: CampaignTenant,
+  stations: PollingStationResult[]
+): string {
+  const lead = tenant.candidateName;
+  const opp = tenant.primaryChallenger || 'Main Challenger';
+
+  let csv = `INDEPENDENT ELECTORAL AND BOUNDARIES COMMISSION — PARALLEL VOTE TALLYING (FORM 34B SUMMARY)\n`;
+  csv += `Campaign,${tenant.name}\n`;
+  csv += `Candidate,${lead}\n`;
+  csv += `Jurisdiction,${tenant.region}\n`;
+  csv += `Generated At,${new Date().toISOString()}\n\n`;
+  csv += `Station Code,Polling Station,Stream,Ward,Constituency,Registered Voters,Votes Cast,${lead},${opp},Other,Agent,Channel,QR Hash,Discrepancy\n`;
+
+  stations.forEach(s => {
+    csv += `"${s.code}","${s.stationName.replace(/"/g, '""')}","${s.streamNumber}","${s.ward}","${s.constituency}","${s.registeredVoters}","${s.votesCast}","${s.candidateVotes[lead] || 0}","${s.candidateVotes[opp] || 0}","${s.candidateVotes['Other Aspirants'] || 0}","${s.agentName}","${s.channel || 'Agent Mobile App'}","${s.form34A.qrHash}","${s.form34A.discrepancyFlagged ? 'FLAGGED' : 'VERIFIED'}"\n`;
+  });
+
+  return csv;
 }

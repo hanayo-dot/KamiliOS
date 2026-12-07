@@ -5,7 +5,7 @@ export interface CampaignTenant {
   name: string;
   candidateName: string;
   position: string;
-  region: string; // e.g., "Nairobi County", "Kisumu Central", "Kigumo"
+  region: string; // e.g., "Nairobi County", "Kisumu Central", "Mombasa County"
   partyAffiliation: string;
   tier: TenantTier;
   subdomain: string;
@@ -13,6 +13,13 @@ export interface CampaignTenant {
   status: 'active' | 'suspended';
   createdDate: string;
   avatarUrl: string;
+  primaryChallenger?: string;
+  primaryChallengerParty?: string;
+  constituencies?: string[];
+  totalSubCounties?: number;
+  totalWards?: number;
+  totalPollingStations?: number;
+  registeredVoters?: number;
 }
 
 export type UserRole =
@@ -25,6 +32,7 @@ export type UserRole =
   | 'finance_officer'
   | 'events_coordinator'
   | 'communications_officer'
+  | 'polling_agent'
   | 'field_member'
   | 'admin_staff';
 
@@ -37,6 +45,9 @@ export interface CampaignUser {
   role: UserRole;
   location: string;
   supervisorId?: string;
+  assignedStation?: string;
+  pollingStationCode?: string;
+  agentPin?: string;
   avatarUrl: string;
   status: 'active' | 'deactivated';
   lastActive: string;
@@ -54,11 +65,14 @@ export interface ActivityReport {
   leaderName: string;
   date: string;
   attendanceEstimate: number;
-  status: 'draft' | 'assigned' | 'in_progress' | 'submitted' | 'reviewed' | 'completed';
+  status: 'draft' | 'assigned' | 'in_progress' | 'submitted' | 'reviewed' | 'completed' | 'queued_offline';
   notes: string;
   flaggedIssuesCount: number;
   photos: string[];
+  gps?: string;
 }
+
+export type ExpenseVoucherType = 'pre_approval' | 'post_spend_retirement' | 'direct_spend';
 
 export interface CampaignExpense {
   id: string;
@@ -67,6 +81,7 @@ export interface CampaignExpense {
   amount: number;
   currency: string;
   category: 'Logistics & Transport' | 'Event Venues' | 'Merchandise & Branding' | 'Field Stipends' | 'Media & Comms' | 'Security';
+  voucherType?: ExpenseVoucherType;
   submittedBy: string;
   submittingRole: string;
   date: string;
@@ -74,6 +89,8 @@ export interface CampaignExpense {
   receiptRef: string;
   beneficiaryPhone?: string;
   disbursementMethod: 'M-Pesa B2C' | 'Bank Transfer' | 'Petty Cash Float';
+  approvalId?: string;
+  notes?: string;
 }
 
 export interface OperationalIncident {
@@ -90,10 +107,20 @@ export interface OperationalIncident {
   details: string;
 }
 
+export type EventCategory =
+  | 'Rally'
+  | 'Town Hall'
+  | 'Strategy Meeting'
+  | 'Motorcade / Roadshow'
+  | 'Stakeholder Roundtable'
+  | 'Community Activity'
+  | 'Media Appearance';
+
 export interface CampaignEvent {
   id: string;
   tenantId: string;
   title: string;
+  category?: EventCategory;
   date: string;
   time: string;
   venue: string;
@@ -102,6 +129,8 @@ export interface CampaignEvent {
   coordinator: string;
   budgetAllocated: number;
   status: 'scheduled' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled';
+  notes?: string;
+  approvalId?: string;
 }
 
 export interface ApprovalItem {
@@ -115,4 +144,6 @@ export interface ApprovalItem {
   urgency: 'routine' | 'urgent' | 'immediate';
   status: 'pending' | 'approved' | 'rejected';
   details: string;
+  linkedExpenseId?: string;
+  linkedEventId?: string;
 }

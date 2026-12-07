@@ -4,8 +4,8 @@
   "description": "Sovereign Political Campaign Operating System with Offline-First Field Sync",
   "start_url": "/app",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#10b981",
+  "background_color": "#f5f6f3",
+  "theme_color": "#0f766e",
   "orientation": "portrait",
   "icons": [
     {

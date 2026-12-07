@@ -152,7 +152,7 @@ export function handleUSSDRequest(state: USSDSessionState, candidateName: string
   if (inputs.length === 0) {
     return {
       type: 'CON',
-      message: `Welcome to KamiliOS Field USSD\nCampaign: ${candidateName}\n1. Check-in at Polling Station\n2. Report Field Incident Alert\n3. Submit Turnout Count\n4. Check My Float Balance`,
+      message: `Campaign Field USSD\n${candidateName}\n1. Check-in at Polling Station\n2. Report Field Incident Alert\n3. Submit Turnout Count\n4. Check My Float Balance\n5. Send Form 34A Stream Tally`,
     };
   }
 
@@ -211,7 +211,34 @@ export function handleUSSDRequest(state: USSDSessionState, candidateName: string
   if (inputs[0] === '4') {
     return {
       type: 'END',
-      message: `KAMILIOS FLOAT BALANCE:\nActive Float: KES 12,500\nLast Top-Up: KES 5,000 via M-Pesa B2C at 09:15 AM.\nDial *384*27# anytime.`,
+      message: `FLOAT BALANCE:\nActive Float: KES 12,500\nLast Top-Up: KES 5,000 via M-Pesa B2C at 09:15 AM.\nDial *384*27# anytime.`,
+    };
+  }
+
+  // Branch 5: Submit Form 34A Stream Tally (Feature Phone / Kabambe Channel)
+  if (inputs[0] === '5') {
+    if (inputs.length === 1) {
+      return {
+        type: 'CON',
+        message: 'Enter your 4-digit Agent PIN:',
+      };
+    }
+    if (inputs.length === 2) {
+      return {
+        type: 'CON',
+        message: `Enter votes for ${candidateName} from signed Form 34A:`,
+      };
+    }
+    if (inputs.length === 3) {
+      return {
+        type: 'CON',
+        message: 'Enter votes for main challenger from Form 34A:',
+      };
+    }
+    const [, pin, candVotes, oppVotes] = inputs;
+    return {
+      type: 'END',
+      message: `FORM 34A TALLY RECEIVED!\nAgent PIN: ${pin}\n${candidateName}: ${candVotes}\nChallenger: ${oppVotes}\nSynced to War Room PVT. Deliver signed physical carbon copy to Ward Coordinator.`,
     };
   }
 

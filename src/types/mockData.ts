@@ -14,6 +14,22 @@ export const DEMO_TENANTS: CampaignTenant[] = [
     status: 'active',
     createdDate: '2026-08-10',
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    primaryChallenger: 'Polycarp Igathe',
+    primaryChallengerParty: 'Jubilee / Azimio',
+    constituencies: [
+      'Westlands Constituency',
+      'Kibra Constituency',
+      'Kamukunji Constituency',
+      "Lang'ata Constituency",
+      'Kasarani Constituency',
+      'Embakasi North Constituency',
+      'Dagoretti North Constituency',
+      'Starehe Constituency',
+    ],
+    totalSubCounties: 17,
+    totalWards: 85,
+    totalPollingStations: 3398,
+    registeredVoters: 2415310,
   },
   {
     id: 'tenant-kisumu-central',
@@ -28,6 +44,13 @@ export const DEMO_TENANTS: CampaignTenant[] = [
     status: 'active',
     createdDate: '2026-09-01',
     avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    primaryChallenger: 'Hon. Fred Ouda',
+    primaryChallengerParty: 'Independent',
+    constituencies: ['Kisumu Central Constituency'],
+    totalSubCounties: 1,
+    totalWards: 6,
+    totalPollingStations: 214,
+    registeredVoters: 138400,
   },
   {
     id: 'tenant-mombasa-senate',
@@ -42,6 +65,20 @@ export const DEMO_TENANTS: CampaignTenant[] = [
     status: 'active',
     createdDate: '2026-10-15',
     avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    primaryChallenger: 'Mohamed Faki',
+    primaryChallengerParty: 'ODM',
+    constituencies: [
+      'Mvita Constituency',
+      'Nyali Constituency',
+      'Kisauni Constituency',
+      'Likoni Constituency',
+      'Changamwe Constituency',
+      'Jomvu Constituency',
+    ],
+    totalSubCounties: 6,
+    totalWards: 30,
+    totalPollingStations: 1034,
+    registeredVoters: 641913,
   }
 ];
 
@@ -106,6 +143,21 @@ export const DEMO_USERS: Record<string, CampaignUser[]> = {
       avatarUrl: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop&q=80',
       status: 'active',
       lastActive: '30 mins ago',
+    },
+    {
+      id: 'usr-6',
+      tenantId: 'tenant-nairobi-gov',
+      name: 'Sarah Chebet',
+      email: 'sarah.agent@sakaja2027.ke',
+      phone: '+254 721 998 877',
+      role: 'polling_agent',
+      location: 'Parklands/Highridge Ward, Westlands',
+      assignedStation: 'St. Paul Primary School (Stream 02)',
+      pollingStationCode: '047-01-002',
+      agentPin: '4821',
+      avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80',
+      status: 'active',
+      lastActive: '8 mins ago',
     }
   ],
   'tenant-kisumu-central': [
@@ -132,6 +184,21 @@ export const DEMO_USERS: Record<string, CampaignUser[]> = {
       avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
       status: 'active',
       lastActive: 'Just now',
+    },
+    {
+      id: 'usr-ksm-3',
+      tenantId: 'tenant-kisumu-central',
+      name: 'Peter Otieno',
+      email: 'peter.agent@kisumucentral.ke',
+      phone: '+254 724 111 222',
+      role: 'polling_agent',
+      location: 'Kondele Ward, Kisumu Central',
+      assignedStation: 'Kondele Primary School (Stream 01)',
+      pollingStationCode: '042-01-011',
+      agentPin: '3094',
+      avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80',
+      status: 'active',
+      lastActive: '15 mins ago',
     }
   ],
   'tenant-mombasa-senate': [
@@ -139,7 +206,7 @@ export const DEMO_USERS: Record<string, CampaignUser[]> = {
       id: 'usr-msa-1',
       tenantId: 'tenant-mombasa-senate',
       name: 'Dr. Amina Farouk',
-      email: 'amina@mombasas senate.ke',
+      email: 'amina@mombasasenate.ke',
       phone: '+254 721 334 455',
       role: 'candidate',
       location: 'Nyali Office, Mombasa',
@@ -168,6 +235,7 @@ export const DEMO_REPORTS: Record<string, ActivityReport[]> = {
       notes: 'Traders raised sanitation and lighting challenges. Overwhelming reception. 400 campaign caps distributed.',
       flaggedIssuesCount: 1,
       photos: ['https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=300&auto=format&fit=crop&q=80'],
+      gps: '-1.2839, 36.7438 (±12m)',
     },
     {
       id: 'rep-02',
@@ -185,6 +253,7 @@ export const DEMO_REPORTS: Record<string, ActivityReport[]> = {
       notes: 'Registration of 12 stage marshals completed. Fuel vouchers disbursed and signed.',
       flaggedIssuesCount: 0,
       photos: [],
+      gps: '-1.2647, 36.7486 (±15m)',
     },
     {
       id: 'rep-03',
@@ -202,6 +271,7 @@ export const DEMO_REPORTS: Record<string, ActivityReport[]> = {
       notes: '16 youth clubs confirmed participation. Sound system logistics fully signed off.',
       flaggedIssuesCount: 0,
       photos: [],
+      gps: '-1.2981, 36.8891 (±18m)',
     }
   ],
   'tenant-kisumu-central': [
@@ -221,6 +291,7 @@ export const DEMO_REPORTS: Record<string, ActivityReport[]> = {
       notes: 'Cold storage policy discussion. Highly engaged forum.',
       flaggedIssuesCount: 1,
       photos: [],
+      gps: '-0.0862, 34.7750 (±14m)',
     }
   ],
   'tenant-mombasa-senate': [
@@ -240,6 +311,7 @@ export const DEMO_REPORTS: Record<string, ActivityReport[]> = {
       notes: 'Port and tourism revitalization manifesto chapter discussed.',
       flaggedIssuesCount: 0,
       photos: [],
+      gps: '-4.0628, 39.6795 (±10m)',
     }
   ]
 };
@@ -253,6 +325,7 @@ export const DEMO_EXPENSES: Record<string, CampaignExpense[]> = {
       amount: 180000,
       currency: 'KES',
       category: 'Event Venues',
+      voucherType: 'pre_approval',
       submittedBy: 'Events Coordinator',
       submittingRole: 'events_coordinator',
       date: 'Today',
@@ -267,12 +340,14 @@ export const DEMO_EXPENSES: Record<string, CampaignExpense[]> = {
       amount: 340000,
       currency: 'KES',
       category: 'Field Stipends',
+      voucherType: 'pre_approval',
       submittedBy: 'Davis Mwangi',
       submittingRole: 'campaign_manager',
       date: 'Today',
       status: 'pending',
       receiptRef: 'VOUCHER-FLOAT-17',
       disbursementMethod: 'M-Pesa B2C',
+      approvalId: 'app-01',
     },
     {
       id: 'exp-103',
@@ -281,12 +356,14 @@ export const DEMO_EXPENSES: Record<string, CampaignExpense[]> = {
       amount: 250000,
       currency: 'KES',
       category: 'Merchandise & Branding',
+      voucherType: 'post_spend_retirement',
       submittedBy: 'Faith Mutua',
       submittingRole: 'finance_officer',
       date: 'Yesterday',
       status: 'finance_approved',
       receiptRef: 'RCP-RAMCO-4491',
       disbursementMethod: 'Bank Transfer',
+      approvalId: 'app-04',
     },
     {
       id: 'exp-104',
@@ -295,6 +372,7 @@ export const DEMO_EXPENSES: Record<string, CampaignExpense[]> = {
       amount: 95000,
       currency: 'KES',
       category: 'Security',
+      voucherType: 'direct_spend',
       submittedBy: 'Davis Mwangi',
       submittingRole: 'campaign_manager',
       date: 'Nov 23, 2026',
@@ -311,12 +389,14 @@ export const DEMO_EXPENSES: Record<string, CampaignExpense[]> = {
       amount: 65000,
       currency: 'KES',
       category: 'Field Stipends',
+      voucherType: 'pre_approval',
       submittedBy: 'Sharon Akinyi',
       submittingRole: 'campaign_manager',
       date: 'Today',
       status: 'pending',
       receiptRef: 'KSM-FLT-021',
       disbursementMethod: 'M-Pesa B2C',
+      approvalId: 'app-ksm-1',
     }
   ],
   'tenant-mombasa-senate': []
@@ -361,7 +441,8 @@ export const DEMO_EVENTS: Record<string, CampaignEvent[]> = {
       id: 'evt-01',
       tenantId: 'tenant-nairobi-gov',
       title: 'Nairobi Business Community & Chamber of Commerce Roundtable',
-      date: 'Tomorrow, Nov 26',
+      category: 'Stakeholder Roundtable',
+      date: '2026-12-08',
       time: '07:30 AM - 10:30 AM',
       venue: 'Serena Hotel Ballroom',
       location: 'Nairobi Central',
@@ -369,12 +450,14 @@ export const DEMO_EVENTS: Record<string, CampaignEvent[]> = {
       coordinator: 'Campaign Director',
       budgetAllocated: 320000,
       status: 'confirmed',
+      notes: 'Manifesto SME & county business licensing chapter presentation.',
     },
     {
       id: 'evt-02',
       tenantId: 'tenant-nairobi-gov',
       title: 'Gikomba & Kamukunji Traders Walkabout and Town Hall',
-      date: 'Friday, Nov 27',
+      category: 'Rally',
+      date: '2026-12-10',
       time: '11:00 AM - 04:00 PM',
       venue: 'Kamukunji Grounds & Gikomba Market',
       location: 'Kamukunji Constituency',
@@ -382,12 +465,15 @@ export const DEMO_EVENTS: Record<string, CampaignEvent[]> = {
       coordinator: 'Davis Mwangi',
       budgetAllocated: 450000,
       status: 'scheduled',
+      notes: 'IEBC & NPS notification filed. Sound truck arrives 09:00 AM.',
+      approvalId: 'app-02',
     },
     {
       id: 'evt-03',
       tenantId: 'tenant-nairobi-gov',
       title: 'Church Service & Youth Fellowship Address',
-      date: 'Sunday, Nov 29',
+      category: 'Community Activity',
+      date: '2026-12-13',
       time: '10:00 AM - 01:00 PM',
       venue: 'CITAM Valley Road',
       location: 'Kilimani, Dagoretti North',
@@ -395,10 +481,41 @@ export const DEMO_EVENTS: Record<string, CampaignEvent[]> = {
       coordinator: 'Events Coordinator',
       budgetAllocated: 50000,
       status: 'scheduled',
+      notes: 'Confirm protocol escort and youth caucus delegation seating.',
     }
   ],
-  'tenant-kisumu-central': [],
-  'tenant-mombasa-senate': []
+  'tenant-kisumu-central': [
+    {
+      id: 'evt-ksm-01',
+      tenantId: 'tenant-kisumu-central',
+      title: 'Kondele & Kibuye Market Traders Town Hall',
+      category: 'Town Hall',
+      date: '2026-12-09',
+      time: '10:00 AM - 01:00 PM',
+      venue: 'Kibuye Open Air Ground',
+      location: 'Kisumu Central',
+      expectedAttendees: 1200,
+      coordinator: 'Sharon Akinyi',
+      budgetAllocated: 120000,
+      status: 'confirmed',
+    }
+  ],
+  'tenant-mombasa-senate': [
+    {
+      id: 'evt-msa-01',
+      tenantId: 'tenant-mombasa-senate',
+      title: 'Port & Blue Economy Stakeholders Forum',
+      category: 'Stakeholder Roundtable',
+      date: '2026-12-11',
+      time: '09:00 AM - 12:30 PM',
+      venue: 'English Point Marina Hall',
+      location: 'Nyali, Mombasa',
+      expectedAttendees: 300,
+      coordinator: 'Dr. Amina Farouk',
+      budgetAllocated: 180000,
+      status: 'confirmed',
+    }
+  ]
 };
 
 export const DEMO_APPROVALS: Record<string, ApprovalItem[]> = {
@@ -413,7 +530,21 @@ export const DEMO_APPROVALS: Record<string, ApprovalItem[]> = {
       date: 'Today, 10:15 AM',
       urgency: 'urgent',
       status: 'pending',
-      details: 'Pre-rally grassroots door-to-door teams mobilization allowances across all 17 sub-counties.',
+      details: 'Pre-approval requisition: grassroots door-to-door mobilization allowances across all 17 sub-counties via M-Pesa B2C.',
+      linkedExpenseId: 'exp-102',
+    },
+    {
+      id: 'app-04',
+      tenantId: 'tenant-nairobi-gov',
+      type: 'Expense',
+      title: 'Print 10,000 Campaign Factsheets & Manifestos (KES 250,000)',
+      requestedBy: 'Faith Mutua (Chief Finance Officer)',
+      amount: 250000,
+      date: 'Yesterday',
+      urgency: 'routine',
+      status: 'pending',
+      details: 'Post-spend receipt vetted by Finance (Ref: RCP-RAMCO-4491). Ready for Candidate sign-off and vendor Bank Transfer settlement.',
+      linkedExpenseId: 'exp-103',
     },
     {
       id: 'app-02',
@@ -426,6 +557,7 @@ export const DEMO_APPROVALS: Record<string, ApprovalItem[]> = {
       urgency: 'immediate',
       status: 'pending',
       details: 'IEBC and National Police Service clearance notification ready for candidate sign-off.',
+      linkedEventId: 'evt-02',
     },
     {
       id: 'app-03',
@@ -451,6 +583,7 @@ export const DEMO_APPROVALS: Record<string, ApprovalItem[]> = {
       urgency: 'urgent',
       status: 'pending',
       details: 'Fuel vouchers for 65 registered boda riders across Kondele ward.',
+      linkedExpenseId: 'exp-ksm-1',
     }
   ],
   'tenant-mombasa-senate': []
