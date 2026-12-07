@@ -51,6 +51,7 @@ export default function FinanceModule() {
     currentUser,
     expenses,
     mpesaFloatBalance,
+    preferences,
     addExpense,
     updateExpenseStatus,
   } = useTenant();
@@ -103,6 +104,10 @@ export default function FinanceModule() {
     if (!description.trim() || !amount || Number(amount) <= 0) return;
 
     const autoApprove = isExecutive && voucherType === 'direct_spend';
+    const fastTrackedByLimit =
+      voucherType === 'post_spend_retirement' &&
+      preferences.pettyCashAutoApproveLimitKES > 0 &&
+      Number(amount) <= preferences.pettyCashAutoApproveLimitKES;
 
     addExpense(
       {
@@ -127,6 +132,8 @@ export default function FinanceModule() {
     setNotice(
       autoApprove
         ? `Direct trail spend of KES ${Number(amount).toLocaleString()} recorded directly into the cleared IEBC ledger.`
+        : fastTrackedByLimit
+        ? `Post-spend receipt of KES ${Number(amount).toLocaleString()} is within your KES ${preferences.pettyCashAutoApproveLimitKES.toLocaleString()} fast-track limit — auto-approved for disbursement & audit!`
         : `Expense voucher (KES ${Number(amount).toLocaleString()}) submitted! It now appears live in ${currentTenant.candidateName}'s Approvals Centre & Executive Dashboard.`
     );
     setTimeout(() => setNotice(null), 6000);
