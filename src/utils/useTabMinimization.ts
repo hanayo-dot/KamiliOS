@@ -10,13 +10,17 @@ interface TabMinimizationOptions {
 }
 
 export function useTabMinimization({ leadCandidateMargin }: TabMinimizationOptions = {}) {
-  const { currentTenant, approvals } = useTenant();
+  const { currentTenant, approvals, preferences } = useTenant();
   const pendingApprovalsCount = approvals.filter(a => a.status === 'pending').length;
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const originalTitle = `${currentTenant.name} — Command Centre`;
     document.title = originalTitle;
+
+    if (!preferences.enableMinimizedTabAlerts) {
+      return;
+    }
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -54,5 +58,5 @@ export function useTabMinimization({ leadCandidateMargin }: TabMinimizationOptio
       }
       document.title = originalTitle;
     };
-  }, [currentTenant, leadCandidateMargin, pendingApprovalsCount]);
+  }, [currentTenant, leadCandidateMargin, pendingApprovalsCount, preferences.enableMinimizedTabAlerts]);
 }
