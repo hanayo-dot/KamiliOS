@@ -20,6 +20,36 @@ export interface CampaignTenant {
   totalWards?: number;
   totalPollingStations?: number;
   registeredVoters?: number;
+  slogan?: string;
+}
+
+export type ThemeMode = 'light' | 'dark' | 'system';
+
+export type CampaignAccentColor = 'teal' | 'navy' | 'emerald' | 'amber' | 'crimson' | 'purple';
+
+export type InterfaceDensity = 'comfortable' | 'compact';
+
+export type TextScale = 'standard' | 'large';
+
+export interface CampaignPreferences {
+  themeMode: ThemeMode;
+  accentColor: CampaignAccentColor;
+  density: InterfaceDensity;
+  textScale: TextScale;
+  reducedMotion: boolean;
+  defaultLandingTab: 'dashboard' | 'command_centre' | 'approvals' | 'calendar' | 'finance';
+  showCampaignSlogan: boolean;
+  enableMinimizedTabAlerts: boolean;
+  pettyCashAutoApproveLimitKES: number;
+  morningBriefingTime: string;
+  sessionLockMinutes: number;
+  alerts: {
+    expenseVouchers: boolean;
+    securityIncidents: boolean;
+    form34ADiscrepancies: boolean;
+    smsDigest: boolean;
+    whatsappExecutiveBrief: boolean;
+  };
 }
 
 export type UserRole =
