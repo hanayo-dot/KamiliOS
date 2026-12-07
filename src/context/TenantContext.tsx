@@ -9,6 +9,7 @@ import {
   OperationalIncident,
   CampaignEvent,
   ApprovalItem,
+  CampaignPreferences,
 } from '@/types/campaign';
 import {
   DEMO_TENANTS,
@@ -27,6 +28,39 @@ const INITIAL_FLOAT_BALANCES: Record<string, number> = {
   'tenant-mombasa-senate': 410000,
 };
 
+export const DEFAULT_CAMPAIGN_PREFERENCES: CampaignPreferences = {
+  themeMode: 'light',
+  accentColor: 'teal',
+  density: 'comfortable',
+  textScale: 'standard',
+  reducedMotion: false,
+  defaultLandingTab: 'dashboard',
+  showCampaignSlogan: true,
+  enableMinimizedTabAlerts: true,
+  pettyCashAutoApproveLimitKES: 5000,
+  morningBriefingTime: '07:00',
+  sessionLockMinutes: 30,
+  alerts: {
+    expenseVouchers: true,
+    securityIncidents: true,
+    form34ADiscrepancies: true,
+    smsDigest: true,
+    whatsappExecutiveBrief: false,
+  },
+};
+
+export interface CandidateProfileUpdate {
+  candidateName?: string;
+  campaignName?: string;
+  position?: string;
+  region?: string;
+  partyAffiliation?: string;
+  slogan?: string;
+  avatarUrl?: string;
+  email?: string;
+  phone?: string;
+}
+
 interface TenantContextType {
   currentTenant: CampaignTenant;
   allTenants: CampaignTenant[];
@@ -41,6 +75,14 @@ interface TenantContextType {
   events: CampaignEvent[];
   approvals: ApprovalItem[];
   mpesaFloatBalance: number;
+  // Candidate Preferences & Personalization
+  preferences: CampaignPreferences;
+  resolvedTheme: 'light' | 'dark';
+  updatePreferences: (patch: Partial<CampaignPreferences>) => void;
+  updateAlertPreferences: (patch: Partial<CampaignPreferences['alerts']>) => void;
+  resetPreferences: () => void;
+  updateCandidateProfile: (updates: CandidateProfileUpdate) => void;
+  updateCurrentUserAvatar: (avatarUrl: string) => void;
   // Actions
   addUser: (user: Omit<CampaignUser, 'id' | 'tenantId' | 'status' | 'lastActive'>) => CampaignUser;
   revokeUser: (userId: string) => void;
@@ -64,7 +106,7 @@ const TenantContext = createContext<TenantContextType | undefined>(undefined);
 export function TenantProvider({ children }: { children: React.ReactNode }) {
   const [isHydrated, setIsHydrated] = useState(false);
   const [currentTenantId, setCurrentTenantId] = useState<string>('tenant-nairobi-gov');
-  const [tenantsState] = useState<CampaignTenant[]>(DEMO_TENANTS);
+  const [tenantsState, setTenantsState] = useState<CampaignTenant[]>(DEMO_TENANTS);
 
   // Per-tenant isolated state
   const [tenantUsers, setTenantUsers] = useState<Record<string, CampaignUser[]>>(DEMO_USERS);
@@ -74,16 +116,28 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
   const [tenantEvents, setTenantEvents] = useState<Record<string, CampaignEvent[]>>(DEMO_EVENTS);
   const [tenantApprovals, setTenantApprovals] = useState<Record<string, ApprovalItem[]>>(DEMO_APPROVALS);
   const [tenantFloats, setTenantFloats] = useState<Record<string, number>>(INITIAL_FLOAT_BALANCES);
+  const [tenantPreferences, setTenantPreferences] = useState<Record<string, CampaignPreferences>>({});
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
 
   const currentTenant = tenantsState.find(t => t.id === currentTenantId) || tenantsState[0];
   const activeTenantUsers = tenantUsers[currentTenant.id] || [];
   const [currentUserId, setCurrentUserId] = useState<string>(activeTenantUsers[0]?.id || 'usr-1');
+
+  const preferences: CampaignPreferences = {
+    ...DEFAULT_CAMPAIGN_PREFERENCES,
+    ...(tenantPreferences[currentTenant.id] || {}),
+    alerts: {
+      ...DEFAULT_CAMPAIGN_PREFERENCES.alerts,
+      ...(tenantPreferences[currentTenant.id]?.alerts || {}),
+    },
+  };
 
   // Load persisted state from localStorage once mounted
   useEffect(() => {
     try {
       const savedTenantId = localStorage.getItem('kamili_tenant_id');
       const savedUserId = localStorage.getItem('kamili_user_id');
+      const savedTenants = localStorage.getItem('kamili_tenants');
       const savedUsers = localStorage.getItem('kamili_users');
       const savedReports = localStorage.getItem('kamili_reports');
       const savedExpenses = localStorage.getItem('kamili_expenses');
@@ -91,13 +145,13 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       const savedEvents = localStorage.getItem('kamili_events');
       const savedApprovals = localStorage.getItem('kamili_approvals');
       const savedFloats = localStorage.getItem('kamili_floats');
+      const savedPrefs = localStorage.getItem('kamili_preferences');
 
       if (savedTenantId && DEMO_TENANTS.some(t => t.id === savedTenantId)) {
         setCurrentTenantId(savedTenantId);
       }
-      if (savedUserId) {
-        setCurrentUserId(savedUserId);
-      }
+      if (savedUserId) setCurrentUserId(savedUserId);
+      if (savedTenants) setTenantsState(JSON.parse(savedTenants));
       if (savedUsers) setTenantUsers(JSON.parse(savedUsers));
       if (savedReports) setTenantReports(JSON.parse(savedReports));
       if (savedExpenses) setTenantExpenses(JSON.parse(savedExpenses));
@@ -105,6 +159,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       if (savedEvents) setTenantEvents(JSON.parse(savedEvents));
       if (savedApprovals) setTenantApprovals(JSON.parse(savedApprovals));
       if (savedFloats) setTenantFloats(JSON.parse(savedFloats));
+      if (savedPrefs) setTenantPreferences(JSON.parse(savedPrefs));
     } catch {
       // Fallback silently if localStorage fails
     } finally {
@@ -118,6 +173,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem('kamili_tenant_id', currentTenantId);
       localStorage.setItem('kamili_user_id', currentUserId);
+      localStorage.setItem('kamili_tenants', JSON.stringify(tenantsState));
       localStorage.setItem('kamili_users', JSON.stringify(tenantUsers));
       localStorage.setItem('kamili_reports', JSON.stringify(tenantReports));
       localStorage.setItem('kamili_expenses', JSON.stringify(tenantExpenses));
@@ -125,12 +181,14 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('kamili_events', JSON.stringify(tenantEvents));
       localStorage.setItem('kamili_approvals', JSON.stringify(tenantApprovals));
       localStorage.setItem('kamili_floats', JSON.stringify(tenantFloats));
+      localStorage.setItem('kamili_preferences', JSON.stringify(tenantPreferences));
     } catch {
       // Storage quota or privacy mode
     }
   }, [
     currentTenantId,
     currentUserId,
+    tenantsState,
     tenantUsers,
     tenantReports,
     tenantExpenses,
@@ -138,7 +196,42 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     tenantEvents,
     tenantApprovals,
     tenantFloats,
+    tenantPreferences,
     isHydrated,
+  ]);
+
+  // Apply live theme, campaign brand accent, density, text scale & reduced motion to <html>
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const root = document.documentElement;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = () => {
+      const effective: 'light' | 'dark' =
+        preferences.themeMode === 'system'
+          ? mediaQuery.matches
+            ? 'dark'
+            : 'light'
+          : preferences.themeMode;
+
+      setResolvedTheme(effective);
+      root.classList.toggle('dark', effective === 'dark');
+      root.setAttribute('data-theme', effective);
+      root.setAttribute('data-accent', preferences.accentColor);
+      root.setAttribute('data-density', preferences.density);
+      root.setAttribute('data-text-scale', preferences.textScale);
+      root.setAttribute('data-reduced-motion', String(preferences.reducedMotion));
+    };
+
+    applyTheme();
+    mediaQuery.addEventListener('change', applyTheme);
+    return () => mediaQuery.removeEventListener('change', applyTheme);
+  }, [
+    preferences.themeMode,
+    preferences.accentColor,
+    preferences.density,
+    preferences.textScale,
+    preferences.reducedMotion,
   ]);
 
   // Update default user whenever tenant changes if current user doesn't belong to it
@@ -159,7 +252,95 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     setCurrentUserId(userId);
   };
 
+  // --- Preferences & Profile Customization ---
+  const updatePreferences = (patch: Partial<CampaignPreferences>) => {
+    setTenantPreferences(prev => ({
+      ...prev,
+      [currentTenant.id]: {
+        ...DEFAULT_CAMPAIGN_PREFERENCES,
+        ...(prev[currentTenant.id] || {}),
+        ...patch,
+      },
+    }));
+  };
+
+  const updateAlertPreferences = (patch: Partial<CampaignPreferences['alerts']>) => {
+    setTenantPreferences(prev => {
+      const existing = prev[currentTenant.id] || DEFAULT_CAMPAIGN_PREFERENCES;
+      return {
+        ...prev,
+        [currentTenant.id]: {
+          ...DEFAULT_CAMPAIGN_PREFERENCES,
+          ...existing,
+          alerts: {
+            ...DEFAULT_CAMPAIGN_PREFERENCES.alerts,
+            ...(existing.alerts || {}),
+            ...patch,
+          },
+        },
+      };
+    });
+  };
+
+  const resetPreferences = () => {
+    setTenantPreferences(prev => ({
+      ...prev,
+      [currentTenant.id]: DEFAULT_CAMPAIGN_PREFERENCES,
+    }));
+  };
+
+  const updateCandidateProfile = (updates: CandidateProfileUpdate) => {
+    setTenantsState(prev =>
+      prev.map(t =>
+        t.id === currentTenant.id
+          ? {
+              ...t,
+              candidateName: updates.candidateName ?? t.candidateName,
+              name: updates.campaignName ?? t.name,
+              position: updates.position ?? t.position,
+              region: updates.region ?? t.region,
+              partyAffiliation: updates.partyAffiliation ?? t.partyAffiliation,
+              slogan: updates.slogan ?? t.slogan,
+              avatarUrl: updates.avatarUrl ?? t.avatarUrl,
+            }
+          : t
+      )
+    );
+
+    // Sync candidate user record in team directory so sidebar, dashboard & roster match seamlessly
+    setTenantUsers(prev => ({
+      ...prev,
+      [currentTenant.id]: (prev[currentTenant.id] || []).map(u =>
+        u.role === 'candidate'
+          ? {
+              ...u,
+              name: updates.candidateName ?? u.name,
+              avatarUrl: updates.avatarUrl ?? u.avatarUrl,
+              email: updates.email ?? u.email,
+              phone: updates.phone ?? u.phone,
+            }
+          : u
+      ),
+    }));
+  };
+
+  const updateCurrentUserAvatar = (avatarUrl: string) => {
+    if (!currentUser) return;
+    setTenantUsers(prev => ({
+      ...prev,
+      [currentTenant.id]: (prev[currentTenant.id] || []).map(u =>
+        u.id === currentUser.id ? { ...u, avatarUrl } : u
+      ),
+    }));
+    if (currentUser.role === 'candidate') {
+      setTenantsState(prev =>
+        prev.map(t => (t.id === currentTenant.id ? { ...t, avatarUrl } : t))
+      );
+    }
+  };
+
   const resetToDefaultData = () => {
+    setTenantsState(DEMO_TENANTS);
     setTenantUsers(DEMO_USERS);
     setTenantReports(DEMO_REPORTS);
     setTenantExpenses(DEMO_EXPENSES);
@@ -167,12 +348,14 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     setTenantEvents(DEMO_EVENTS);
     setTenantApprovals(DEMO_APPROVALS);
     setTenantFloats(INITIAL_FLOAT_BALANCES);
+    setTenantPreferences({});
     setCurrentTenantId('tenant-nairobi-gov');
     setCurrentUserId(DEMO_USERS['tenant-nairobi-gov'][0].id);
     try {
       [
         'kamili_tenant_id',
         'kamili_user_id',
+        'kamili_tenants',
         'kamili_users',
         'kamili_reports',
         'kamili_expenses',
@@ -180,6 +363,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         'kamili_events',
         'kamili_approvals',
         'kamili_floats',
+        'kamili_preferences',
         'kamili_pvt_stations',
         'kamili_pvt_stations_tenant-nairobi-gov',
         'kamili_pvt_stations_tenant-kisumu-central',
@@ -268,8 +452,14 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     options?: { autoApprove?: boolean }
   ): CampaignExpense => {
     const expId = `exp-${Date.now()}`;
+    const withinFastTrackLimit =
+      newExpense.voucherType === 'post_spend_retirement' &&
+      preferences.pettyCashAutoApproveLimitKES > 0 &&
+      newExpense.amount <= preferences.pettyCashAutoApproveLimitKES;
+
     const shouldAutoApprove =
       options?.autoApprove === true ||
+      withinFastTrackLimit ||
       (newExpense.voucherType === 'direct_spend' &&
         (currentUser?.role === 'candidate' || currentUser?.role === 'campaign_director'));
 
@@ -279,7 +469,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       ...newExpense,
       id: expId,
       tenantId: currentTenant.id,
-      status: shouldAutoApprove ? 'disbursed' : newExpense.status || 'pending',
+      status: shouldAutoApprove ? (withinFastTrackLimit ? 'candidate_approved' : 'disbursed') : newExpense.status || 'pending',
       approvalId,
     };
 
@@ -288,7 +478,6 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       [currentTenant.id]: [item, ...(prev[currentTenant.id] || [])],
     }));
 
-    // Automatically push to Candidate's Approvals Queue so it immediately reflects on Candidate's side!
     if (!shouldAutoApprove && approvalId) {
       const roleTitle =
         ROLE_LABELS[newExpense.submittingRole as keyof typeof ROLE_LABELS]?.title ||
@@ -350,7 +539,6 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       }),
     }));
 
-    // Keep linked Approval item in sync if status became candidate_approved, disbursed, or rejected
     if (status === 'candidate_approved' || status === 'disbursed' || status === 'rejected') {
       const targetAppStatus = status === 'rejected' ? 'rejected' : 'approved';
       setTenantApprovals(prev => ({
@@ -363,7 +551,6 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       }));
     }
 
-    // Deduct M-Pesa B2C float balance when disbursed
     if (status === 'disbursed' && deductFloatAmount && deductFloatAmount > 0) {
       setTenantFloats(prev => ({
         ...prev,
@@ -455,7 +642,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
-  // --- Approvals Queue Handler (Bidirectionally updates linked Expense / Event) ---
+  // --- Approvals Queue Handler ---
   const handleApproval = (approvalId: string, action: 'approved' | 'rejected') => {
     const currentList = tenantApprovals[currentTenant.id] || [];
     const targetApproval = currentList.find(a => a.id === approvalId);
@@ -505,6 +692,13 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         events: tenantEvents[currentTenant.id] || [],
         approvals: tenantApprovals[currentTenant.id] || [],
         mpesaFloatBalance: tenantFloats[currentTenant.id] ?? 817500,
+        preferences,
+        resolvedTheme,
+        updatePreferences,
+        updateAlertPreferences,
+        resetPreferences,
+        updateCandidateProfile,
+        updateCurrentUserAvatar,
         addUser,
         revokeUser,
         reactivateUser,
