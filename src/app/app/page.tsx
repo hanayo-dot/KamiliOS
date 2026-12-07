@@ -15,6 +15,7 @@ import IncidentsModule from '@/components/dashboard/IncidentsModule';
 import CommunicationsModule from '@/components/dashboard/CommunicationsModule';
 import IEBCComplianceModule from '@/components/dashboard/IEBCComplianceModule';
 import ElectionWarRoomModule from '@/components/dashboard/ElectionWarRoomModule';
+import SettingsModule from '@/components/dashboard/SettingsModule';
 import DemoPersonaSwitcher from '@/components/common/DemoPersonaSwitcher';
 import { useTabMinimization } from '@/utils/useTabMinimization';
 import Link from 'next/link';
@@ -22,7 +23,6 @@ import {
   ExternalLink,
   Lock,
   ShieldAlert,
-  ShieldCheck,
   WifiOff,
   Menu,
   LayoutDashboard,
@@ -33,17 +33,41 @@ import {
   Calendar,
   Users,
   AlertTriangle,
+  Sun,
+  Moon,
+  Settings,
 } from 'lucide-react';
 
 function DashboardShell() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [hasAppliedDefaultTab, setHasAppliedDefaultTab] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { currentTenant, currentUser, approvals } = useTenant();
+  const {
+    currentTenant,
+    currentUser,
+    approvals,
+    preferences,
+    resolvedTheme,
+    updatePreferences,
+    isHydrated,
+  } = useTenant();
   const { isOnline, queuedCount } = useOfflineSync();
 
   const closeMobileMenu = useCallback(() => {
     setIsMobileMenuOpen(false);
   }, []);
+
+  // Apply candidate's preferred default startup page once hydrated
+  useEffect(() => {
+    if (!isHydrated || hasAppliedDefaultTab) return;
+    if (
+      preferences.defaultLandingTab &&
+      isTabAllowed(currentUser?.role, preferences.defaultLandingTab)
+    ) {
+      setActiveTab(preferences.defaultLandingTab);
+    }
+    setHasAppliedDefaultTab(true);
+  }, [isHydrated, hasAppliedDefaultTab, preferences.defaultLandingTab, currentUser?.role]);
 
   // Ambient Tab Minimization Intelligence (Page Visibility Live Telemetry)
   useTabMinimization({ activeTab });
@@ -112,6 +136,38 @@ function DashboardShell() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Quick Dark / Light Mode Toggle */}
+            <button
+              onClick={() =>
+                updatePreferences({
+                  themeMode: resolvedTheme === 'dark' ? 'light' : 'dark',
+                })
+              }
+              title={`Switch to ${resolvedTheme === 'dark' ? 'Light' : 'Dark'} Mode`}
+              className="p-2 rounded-lg border border-stone-200 bg-white hover:bg-teal-50/60 hover:border-teal-200 text-stone-600 hover:text-teal-800 transition-all btn-tactile"
+              aria-label="Toggle Dark or Light Mode"
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-500" />
+              ) : (
+                <Moon className="w-4 h-4 text-teal-700" />
+              )}
+            </button>
+
+            {/* Quick Personalize / Settings Shortcut */}
+            <button
+              onClick={() => setActiveTab('settings')}
+              title="Customize Theme, Profile & Preferences"
+              className={`p-2 rounded-lg border transition-all btn-tactile ${
+                activeTab === 'settings'
+                  ? 'border-teal-700 bg-teal-50 text-teal-800'
+                  : 'border-stone-200 bg-white hover:bg-teal-50/60 hover:border-teal-200 text-stone-600 hover:text-teal-800'
+              }`}
+              aria-label="Open Settings"
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+
             <Link
               href="/"
               title="Return to Overview"
@@ -171,46 +227,7 @@ function DashboardShell() {
               {activeTab === 'incidents' && <IncidentsModule />}
               {activeTab === 'communications' && <CommunicationsModule />}
               {activeTab === 'reports' && <IEBCComplianceModule />}
-
-              {activeTab === 'settings' && (
-                <div className="p-6 sm:p-8 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-6">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-stone-900">
-                        Campaign Vault Security &amp; Data Privacy Policy
-                      </h3>
-                      <p className="text-xs text-stone-600 leading-relaxed max-w-2xl mt-1">
-                        Your command suite for <strong className="text-stone-900">{currentTenant.name}</strong> operates inside a dedicated private cloud vault protected by client-owned AES-256 encryption keys, strict role-based clearance, and instant session revocation (Defection Burn Switch).
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-[#f8f9f7] rounded-xl border border-stone-200 space-y-2 text-xs">
-                      <div className="font-bold text-stone-900">Dedicated Environment Details</div>
-                      <div className="font-mono text-teal-800 space-y-1 text-[11px]">
-                        <div>Workspace: {currentTenant.subdomain}</div>
-                        <div>Encryption Standard: AES-256-GCM (At Rest &amp; TLS 1.3 In Transit)</div>
-                        <div>Vault Key ID: {currentTenant.encryptionKeyId}</div>
-                        <div>Jurisdiction: {currentTenant.region}</div>
-                      </div>
-                    </div>
-
-                    <div className="p-4 bg-[#f8f9f7] rounded-xl border border-stone-200 space-y-2 text-xs">
-                      <div className="font-bold text-stone-900">Compliance &amp; Access Controls</div>
-                      <ul className="text-[11px] text-stone-600 space-y-1.5">
-                        <li>• Kenya Data Protection Act (2019) ODPC aligned</li>
-                        <li>• Granular RBAC isolating financial ledgers from field tiers</li>
-                        <li>• Immutable audit trail for all approvals &amp; Form 34A uploads</li>
-                        <li>• Instant operative revocation via Agents &amp; Teams Burn Switch</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {activeTab === 'settings' && <SettingsModule />}
             </div>
           )}
         </main>

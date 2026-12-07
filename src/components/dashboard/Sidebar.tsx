@@ -118,7 +118,7 @@ export default function Sidebar({
     { id: 'incidents', name: 'Incidents & Security', icon: AlertTriangle },
     { id: 'communications', name: 'SMS & USSD Dispatch', icon: MessageSquare },
     { id: 'reports', name: 'IEBC & Analytics', icon: BarChart3 },
-    { id: 'settings', name: 'Security & Privacy', icon: Settings },
+    { id: 'settings', name: 'Settings & Theme', icon: Settings },
   ];
 
   // RBAC: Dynamically filter navigation items based on active role
@@ -328,11 +328,19 @@ export default function Sidebar({
 
         {/* User Session Profile & Security Footer */}
         <div className="p-4 border-t border-stone-200/80 bg-[#f8f9f7]">
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('settings');
+              if (isMobile) onCloseMobile?.();
+            }}
+            title="Click to edit profile photo & theme preferences"
+            className="w-full flex items-center gap-3 text-left rounded-xl p-1 -m-1 hover:bg-white/70 transition"
+          >
             <img
-              src={currentUser?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80'}
+              src={currentUser?.avatarUrl || currentTenant.avatarUrl}
               alt={currentUser?.name}
-              className="w-8 h-8 rounded-full object-cover border border-stone-300"
+              className="w-8 h-8 rounded-full object-cover border border-stone-300 shrink-0"
             />
             <div className="truncate flex-1">
               <div className="text-xs font-bold text-stone-900 truncate">{currentUser?.name}</div>
@@ -342,7 +350,7 @@ export default function Sidebar({
                 </span>
               </div>
             </div>
-          </div>
+          </button>
 
           <div className="mt-3 pt-3 border-t border-stone-200/80 flex items-center justify-between text-[10px] text-stone-500">
             <span className="flex items-center gap-1">
